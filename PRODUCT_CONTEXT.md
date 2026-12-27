@@ -190,6 +190,10 @@ One running CredØ instance represents one independent security domain. An
 instance has one user base, one set of clients, one set of roles and related
 security data, and one issuer/security context.
 
+The instance uses one static public origin (`CRED0_PUBLIC_URL`) as its exact
+issuer, independent of request headers. Deployments use HTTPS. Local development
+can use HTTP on localhost. See [ADR 0012](core/doc/adr/0012-public-url.md).
+
 In the shared SaaS environment, a customer manages the OAuth2 clients they
 own. Client ownership and access enforcement require a hosted design.
 Each paid isolated instance has its own security domain.

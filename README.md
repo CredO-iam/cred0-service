@@ -28,6 +28,29 @@ Password authentication writes one INFO record to the application log for each a
 
 For the optional local Nginx proxy, run `docker compose up` from the repository root while the backend and frontend are running. Open `http://localhost:8088`. The current [Compose file](docker-compose.yml) starts the proxy only.
 
+## Public URL and issuer
+
+Set `CRED0_PUBLIC_URL` to the external HTTPS origin before starting the packaged
+backend. For example, from `core/` after `./gradlew bootJar` run
+
+```sh
+CRED0_PUBLIC_URL=https://auth.example.com java -jar build/libs/core-0.0.1-SNAPSHOT.jar
+```
+
+Include a public port such as `:8443` if needed (1–65535). Omit credentials,
+paths, trailing slashes, query strings and fragments. Missing or invalid settings
+stop startup. Restart after changes and coordinate issuer changes with clients.
+
+For local development, Gradle `bootRun` and tests default to the `dev` profile.
+Only that profile used alone allows HTTP on localhost and supplies
+`http://localhost:8080` when the variable is absent. An empty value is invalid.
+For an IDE launch select `dev` explicitly or supply an HTTPS URL.
+
+Behind a TLS proxy, use the public origin even if the proxy connects to
+`http://core:8080`. The setting supplies Spring Security's issuer exactly as
+configured, independently of request headers. It does not configure the listener,
+proxy routing or TLS. Discovery and token issuance remain planned.
+
 ## Contributor references
 
 - [Registered-client API specification](core/doc/SPEC.md)
