@@ -1,6 +1,6 @@
 # NNNN · Outcome
 
-[Task](NNNN_GITHUB_TASK.md) · Parent phase / horizon · Originating requirement
+[Task](NNNN_TASK.md) · Parent phase / horizon · Originating requirement
 
 ## Current revision
 

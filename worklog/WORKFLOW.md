@@ -8,16 +8,39 @@ owns scope and product decisions. The [README](../README.md) describes the shipp
 surface and local setup. Check the owning contract and relevant ADR before editing code.
 
 For an existing task read its latest dated report entry, current plan and acceptance
-contract. Use the task's linked issue or PR for coordination when available.
+contract. Use the linked planning and delivery PRs for coordination.
 The [index](worklog.md) lists completed tasks. Active plans can exist without an
 index row. Follow the operator's current priorities and keep deferred work open.
+
+## Repository queue
+
+The [orchestrator](../.agents/skills/project-orchestrator/SKILL.md) owns manual
+and scheduled dispatch. Use task files on main as the queue. Read historical
+`NNNN_GITHUB_TASK.md` files in place. Never dispatch a legacy record solely
+because its index row is missing. Require an explicit reviewed Ready contract.
+A duplicate ID or contradictory state blocks that item for reconciliation.
+
+| State | Evidence | Owner |
+| --- | --- | --- |
+| Planning | Reserved plan branch and proposed task | Planner |
+| Blocked | Draft PR with an unanswered decision | Moderator |
+| Ready | Reviewed task and plan merged on main with prerequisites satisfied | Orchestrator |
+| In progress | Reserved implementation branch | Developer |
+| In review | Open non-draft PR, including requested changes | Author and independent Reviewer |
+| Done | Merged implementation, verified acceptance, report and index row | Orchestrator |
+
+Branch and PR state overlay the last merged task status. Planning authors set
+the proposed status to Ready only after resolving blockers. Developers set Done
+in the delivery diff when checks pass. Both transitions take effect after merge.
+Closed unmerged work requires an explicit requeue decision. Keep decisions and
+dependencies in the files. Never infer approval from elapsed time.
 
 ## Plan and assign
 
 1. Before implementation allocate the next four-digit ID above every numbered
    artifact and index entry, across all phases. Check active work for collisions.
-2. Create both `NNNN_TASK_PLAN.md` and `NNNN_GITHUB_TASK.md` from the
-   [plan](templates/TASK_PLAN.md) and [task](templates/GITHUB_TASK.md) templates.
+2. Create both `NNNN_TASK_PLAN.md` and `NNNN_TASK.md` from the
+   [plan](templates/TASK_PLAN.md) and [task](templates/TASK.md) templates.
    Replace placeholders, link the pair in both directions and link the originating
    requirement. Use [0001's plan](0001_TASK_PLAN.md) and [task](0001_GITHUB_TASK.md) for contract detail.
 3. Give each outcome a checkbox and an executor (Agent, Operator or Agent + Operator).
