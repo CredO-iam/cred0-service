@@ -2,9 +2,15 @@
 
 NNNN · Task title · [Plan](NNNN_TASK_PLAN.md), revision 1
 
+- Status: Planning
+- Priority: normal
+- Agent type: Developer
+- Dependencies: none
+- Blockers: none
+
 ## Parent Phase / Horizon
 
-Link the originating requirement, decision and related issue.
+Link the originating requirement, decision and planning PR when available.
 
 ## Background / Context
 

@@ -255,7 +255,7 @@ Responsibilities include:
 * identifying dependencies;
 * defining acceptance criteria;
 * identifying risks;
-* creating issues;
+* creating task records;
 * creating subtasks;
 * proposing milestones.
 
@@ -624,7 +624,7 @@ The system should then:
 2. Update requirements.
 3. Update architecture documents.
 4. Create or update an ADR if appropriate.
-5. Update affected issues.
+5. Update affected tasks.
 6. Update acceptance criteria.
 7. Recalculate dependencies.
 8. Unblock eligible tasks.
@@ -746,7 +746,7 @@ The engineering harness should explicitly define authoritative sources.
 A possible model is:
 
 * Git repository: source code and versioned project documentation;
-* Project management system: executable work items and status;
+* Repository task records: executable work items and status;
 * Requirements: product intent and acceptance criteria;
 * ADRs: architectural decisions;
 * Decision records: Mentor decisions;
@@ -1173,7 +1173,7 @@ The documents have different responsibilities:
 | `ENGINEERING_HARNESS.md` | Engineering workflow, AI roles, phases, decisions, dependencies, execution, review, and project memory |
 | `PRODUCT_CONTEXT.md` | CredØ product vision, users, scope, constraints, technology direction, and unresolved product questions |
 | Architecture documents and ADRs | Approved technical design decisions |
-| Issues and pull requests | Executable work, implementation details, and delivery status |
+| Task records and pull requests | Executable work, implementation details, and delivery status |
 
 The harness must read and use the Product Context when planning product work,
 but must not absorb product-specific assumptions into the reusable harness.
@@ -1197,7 +1197,7 @@ reuse the engineering harness for another product.
 The engineering process is initiated by the Mentor, author, or developer by
 declaring a planning horizon, such as `MVP`, a release, or another milestone.
 The horizon is recorded in a Project Brief and opened as an executable
-planning item in GitHub Issues.
+planning item in the repository.
 
 After the horizon is declared, agents operate autonomously:
 
@@ -1242,25 +1242,11 @@ as complete and releasing dependent work.
 
 # 32. Project Management and Notifications
 
-GitHub is the primary management platform:
-
-- GitHub Issues are the source of executable work items and Decision Requests;
-- GitHub Projects provide the operational board, views, filters, and progress
-  reporting;
-- Pull Requests represent implementation delivery and review;
-- GitHub Actions run orchestration, validation, and synchronization;
-- the repository contains versioned requirements, decisions, plans, ADRs, and
-  agent reports.
-
-Decision Requests are stored in the repository under `worklog/` and are also
-represented by a GitHub Issue so that the Mentor can be notified and tagged.
-The repository artifact is the durable record; the Issue is the interaction
-and workflow surface.
-
-The Mentor is notified by tagging the configured Mentor account in the
-Decision Request Issue. The Issue must link to the repository artifact and
-include enough context for a decision without reconstructing the entire
-project history.
+Versioned task files, plans, decision records and reports form the queue.
+Pull requests carry proposals, moderator questions, review and delivery evidence.
+The project workflow identifies the moderator and the scheduling mechanism.
+An external board may mirror progress. Each run must be able to reconstruct
+the queue from the repository and its pull requests alone.
 
 ---
 
@@ -1292,7 +1278,7 @@ technical specification.
 
 ## 33.2. Executable Task
 
-Path: `worklog/{NNNN}_GITHUB_TASK.md`, paired with
+Path: `worklog/{NNNN}_TASK.md`, paired with
 `worklog/{NNNN}_TASK_PLAN.md` where planning detail is needed.
 
 Required sections:
@@ -1311,7 +1297,7 @@ Required sections:
 - `Definition of Done`
 - `Links`
 
-The GitHub Issue must link to the artifact, and the artifact must link to the
+The task must link to the
 originating requirement, decision, and resulting Pull Request when available.
 
 ## 33.3. Decision Request
@@ -1335,8 +1321,7 @@ Required sections:
 - `Decision Date`
 - `Propagation Status`
 
-The corresponding GitHub Issue must tag the Mentor and use the
-`decision-needed` label.
+Link the record from the draft PR and tag the moderator there.
 
 ## 33.4. Architecture Decision Record
 
@@ -1418,70 +1403,40 @@ and workflow metadata, but the semantics must remain stable.
 
 ---
 
-# 35. Orchestration Through GitHub
+<a id="35-orchestration-through-github"></a>
 
-The initial Orchestrator should run as a dedicated GitHub Actions workflow.
-It may be triggered manually for a new planning horizon and automatically by
-relevant Issue, Pull Request, workflow, and project-state events. A scheduled
-reconciliation run may be added to detect state drift.
+# 35. Repository orchestration
 
-The Orchestrator should:
+A manual or scheduled Orchestrator reads the trusted default branch and open
+pull requests. It captures eligible tasks at the start of each pass, delegates
+review independently of authorship, then dispatches eligible work. Use the
+[project workflow](worklog/WORKFLOW.md) for branch claims and transitions.
 
-1. read the current Project Brief, Product Context, project rules, and
-   repository artifacts;
-2. find tasks in `Ready` state;
-3. exclude tasks with unresolved dependencies, blockers, or required Mentor
-   decisions;
-4. select tasks by phase, priority, readiness age, and available agent
-   capability;
-5. claim tasks atomically using GitHub assignees, labels, and a concurrency
-   group;
-6. dispatch the appropriate GitHub Agent or workflow;
-7. monitor task, branch, Pull Request, review, and CI state;
-8. reconcile completed work;
-9. transition eligible dependent tasks to `Ready`;
-10. create or update a Mentor Decision Request when escalation is required.
+## 35.1. Planning
 
-## 35.1. Agent Assignment
+Delegate one uncovered requirement to a Planner. The Planner writes a task,
+plan and measurable checks. Questions go to the moderator on a draft PR.
+Record decisions in version control before requesting review. A merged planning
+PR makes the task eligible for evaluation on a subsequent pass.
 
-Tasks declare an `Agent Type` and required capabilities. The Orchestrator
-matches those requirements to available agents. Examples include planning,
-architecture, backend development, frontend development, testing,
-documentation, and review.
+## 35.2. Delivery
 
-Assignment must be explicit in the task and visible in GitHub. An agent must
-not select a task whose required capability it does not provide.
+Claim work exclusively before dispatch. Delegate to a Developer with the
+required capabilities and the merged acceptance contract. Resume existing
+work on its branch. Reviewers return actionable findings to the author.
 
-## 35.2. Preventing Double Work
+## 35.3. Review and completion
 
-Before dispatch, the Orchestrator claims a task by setting the assignee,
-`in-progress` label, agent metadata, and a unique concurrency key derived from
-the task ID. A second dispatch for the same task is rejected while the claim
-is active.
+An independent Reviewer evaluates each current revision against its own
+contract. Approval and merge require applicable quality gates, repository
+rules and any mandatory moderator decisions. A planning merge proves only
+that the contract was accepted. An implementation merge requires evidence
+of acceptance and a report before dependents can proceed.
 
-The claim must identify the branch or Pull Request. A task cannot be claimed
-by another agent until it is released, completed, or explicitly requeued.
+## 35.4. Starting dependent work
 
-## 35.3. Detecting Completion
-
-Completion is detected from the combined state of:
-
-- agent report;
-- acceptance criteria;
-- Pull Request;
-- required review;
-- required CI checks;
-- task state.
-
-The Orchestrator must not release dependent work based only on an agent's
-message or a changed task label.
-
-## 35.4. Starting Dependent Work
-
-When a predecessor reaches `Done`, the Orchestrator recalculates the
-dependency graph. A successor is moved to `Ready` only when all predecessors
-are complete, all readiness criteria are satisfied, and no blocker or
-unresolved decision remains.
+On each pass, recheck all predecessors, blockers, decisions, capabilities
+and active claims. Continue independent work when another task is blocked.
 
 ---
 
@@ -1521,7 +1476,7 @@ Every completed task must satisfy the applicable gates:
 - applicable build and lint checks pass;
 - a Review Agent evaluates the change;
 - documentation and traceability are updated;
-- CI status is successful.
+- configured CI checks pass. Record absent CI explicitly and verify applicable checks independently.
 
 Additional gates apply by task type:
 
@@ -1545,10 +1500,10 @@ intentionally deferred and is not required for the first harness definition.
 The operational baseline above is sufficient to design the harness, but the
 following items remain to be selected or implemented:
 
-- the exact GitHub Project fields, views, and labels;
-- the concrete GitHub Agent dispatch mechanism;
+- the reporting views for repository tasks;
+- runtime support for delegated agents;
 - the available agent types and capability registry;
-- the exact repository filename conventions and numbering policy;
+- recovery of abandoned task claims;
 - the CI checks for each repository layer;
 - the first working Orchestrator workflow;
 - the minimum MVP scope of the harness itself.

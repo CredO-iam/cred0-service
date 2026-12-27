@@ -44,3 +44,14 @@ actions. A scheduled task can read the same instructions from main through GitHu
 For fresh tests and builds, provide an isolated main checkout with Java 21,
 the Gradle wrapper JAR or matching Gradle installation, Node.js and npm.
 Connector-only runs report available CI evidence and skipped checks.
+
+## Repository delivery
+
+Use `$project-orchestrator` for one authorized delivery cycle. The
+[orchestrator](.agents/skills/project-orchestrator/SKILL.md) delegates review
+of open PRs, then selects work from the [repository queue](worklog/WORKFLOW.md#repository-queue).
+A Planner proposes a task in a planning PR. Questions go to the moderator on
+a draft. After review and merge, a later pass can assign the contract to a
+Developer. Independent review gates routine merges. A runtime without
+delegation or repository access reports blocked operations. The private
+daily schedule is configured separately from the repository.
