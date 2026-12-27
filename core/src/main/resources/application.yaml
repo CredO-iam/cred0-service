@@ -21,7 +21,17 @@ spring:
       mode: never
 
 cred0:
+  public-url: ${CRED0_PUBLIC_URL:}
   bootstrap:
     admin:
       username: ${CRED0_BOOTSTRAP_ADMIN_USERNAME:admin}
       password: ${CRED0_BOOTSTRAP_ADMIN_PASSWORD:admin_password}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+cred0:
+  public-url: ${CRED0_PUBLIC_URL:http://localhost:8080}

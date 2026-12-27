@@ -41,4 +41,9 @@ dependencyManagement {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+    systemProperty("spring.profiles.default", "dev")
+}
+
+tasks.bootRun {
+    systemProperty("spring.profiles.default", "dev")
 }
