@@ -34,3 +34,13 @@ For the optional local Nginx proxy, run `docker compose up` from the repository 
 - [Engineering process](ENGINEERING_HARNESS.md)
 - [Task workflow](worklog/WORKFLOW.md) and [completed work](worklog/worklog.md)
 - [Lessons learned from operator corrections](.agents/skills/lessons-learned/SKILL.md)
+
+## Project status
+
+Ask Codex to `Use $project-coordinator to review CredØ progress` in a checkout
+of this repository. The [coordinator](.agents/skills/project-coordinator/SKILL.md)
+returns a private dashboard with milestone evidence, owner decisions and next
+actions. A scheduled task can read the same instructions from main through GitHub.
+For fresh tests and builds, provide an isolated main checkout with Java 21,
+the Gradle wrapper JAR or matching Gradle installation, Node.js and npm.
+Connector-only runs report available CI evidence and skipped checks.
