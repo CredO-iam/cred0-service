@@ -1,0 +1,4 @@
+interface:
+  display_name: "CredØ Project Coordinator"
+  short_description: "Check CredØ milestones, blockers and MVP evidence"
+  default_prompt: "Use $project-coordinator to review CredØ progress and list decisions and next actions."
