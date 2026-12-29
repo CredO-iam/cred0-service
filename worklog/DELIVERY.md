@@ -13,7 +13,8 @@ earlier pass finished. Manual passes follow the same rules.
 | [Developer](../.agents/skills/project-developer/SKILL.md) | 08:00 | 11:36 | 15:12 | 18:48 | 22:24 |
 | Reviewer | 09:00 | 12:36 | 16:12 | 19:48 | 23:24 |
 
-The [Coordinator](../.agents/skills/project-coordinator/SKILL.md) checks queue
+The Analyst [reconciles merged deliveries](WORKFLOW.md#reconcile-before-planning)
+before each planning pass. The [Coordinator](../.agents/skills/project-coordinator/SKILL.md) checks queue
 integrity and sends the private digest at 23:55. Only the Reviewer merges.
 The authoring role owns edits, conflict resolution, replies and validation.
 Other roles keep routine evidence in PRs and worklog.

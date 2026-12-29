@@ -26,4 +26,8 @@ Validation used Temurin 21 and Gradle 9.4.0. The checkout omits the ignored wrap
 
 A separate run of `./gradlew test --tests '*PasswordAuthenticationAuditTest' --tests '*PasswordLoginAuditIntegrationTest'` passed. Final security review confirmed the mapping and regression coverage. Staged whitespace and local task links passed validation.
 
-Submitted [PR 10](https://github.com/CredO-iam/cred0-service/pull/10). GitHub reported no CI checks. Merge and full-suite validation are pending.
+Submitted [PR 10](https://github.com/CredO-iam/cred0-service/pull/10). GitHub reported no CI checks. Merge and full-suite validation were pending at handoff.
+
+## 2026-12-29 · Delivery reconciliation
+
+[PR 10](https://github.com/CredO-iam/cred0-service/pull/10) merged into main on 2026-12-28. All five audit tests passed. The full run passed 51 of 53 tests. The two existing relationship mapper failures remain open.

@@ -26,3 +26,7 @@ in subsequent runs. No product code changed.
 Validated all five skills with quick_validate.py. Checked modified local links,
 anchors and staged whitespace. The public changes exclude private research
 instructions. Role schedules read trusted main after merge.
+
+## 2026-12-29 · Delivery reconciliation
+
+[PR 21](https://github.com/CredO-iam/cred0-service/pull/21) merged into main on 2026-12-29. The scheduled role instructions are on main. Unattended execution and concurrency recovery still require runtime evidence.

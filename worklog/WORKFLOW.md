@@ -9,7 +9,7 @@ surface and local setup. Check the owning contract and relevant ADR before editi
 
 For an existing task read its latest dated report entry, current plan and acceptance
 contract. Use the linked planning and delivery PRs for coordination.
-The [index](worklog.md) lists completed tasks. Active plans can exist without an
+The [index](worklog.md) tracks merged deliveries. Active plans can exist without an
 index row. Follow the operator's current priorities and keep deferred work open.
 
 ## Repository queue
@@ -30,6 +30,7 @@ A duplicate ID or contradictory state blocks that item for reconciliation.
 | CODE_REVIEW | Open delivery PR ready for review | Reviewer |
 | CHANGES_REQUESTED | Unresolved findings | Analyst or Developer |
 | BLOCKED | Operational blocker or dependency | Owning role |
+| MERGED | Delivery integrated with outstanding acceptance evidence | Reviewer |
 | DONE | Merged delivery, verified acceptance, report and index | Reviewer |
 
 Read existing mixed-case states as equivalents. Derive interim states from
@@ -45,6 +46,31 @@ dependencies in the files. Never infer approval from elapsed time.
 
 Follow the [PR answer protocol](PR_ANSWERS.md) for technical questions,
 verified Mentor decisions and conflict alerts.
+
+## Reconcile before planning
+
+At the start of each full pass the Analyst compares merged PRs targeting main
+with numbered tasks, reports and the index. Page through recent merges to the
+last verified delivery and backfill older discrepancies found in the files.
+Match the task ID, actual diff, scope and merge evidence. Check both task
+filename conventions. Exclude open, closed unmerged, planning-only and
+milestone PRs. Keep ambiguous matches blocked for investigation.
+
+For a missing delivery row, insert one linked entry in numeric order using
+the merge date in Europe/Berlin. Preserve existing dates and the three columns.
+For a missing or stale delivery handoff, append a dated report entry linking
+the delivery PR with its merge date, outcome and remaining checks. Preserve
+prior observations. If a report is missing, reconstruct only verified facts.
+Mark outstanding acceptance as MERGED. Never dispatch a merged delivery
+again or count it as DONE until the gates pass.
+
+Batch verified differences in one worklog-only PR on reconcile/worklog-NNNN
+using the highest affected ID. Reuse an existing open reconciliation PR
+and address review feedback there. For later batches with the same ID add
+a unique suffix. Compare against main and pending corrections before writing.
+Never allocate a task or count a reconciliation-only PR as a delivery.
+Validate links, whitespace, unique rows and source PRs. If nothing differs,
+make no writes. Continue planning unrelated work from the verified snapshot.
 
 ## Plan and assign
 
