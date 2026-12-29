@@ -1,0 +1,7 @@
+interface:
+  display_name: "CredØ Analyst"
+  short_description: "Run the scheduled CredØ Analyst pass"
+  default_prompt: "Use $project-analyst for one authorized CredØ Analyst pass."
+
+policy:
+  allow_implicit_invocation: false

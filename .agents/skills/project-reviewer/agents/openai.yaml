@@ -1,0 +1,7 @@
+interface:
+  display_name: "CredØ Reviewer"
+  short_description: "Run the scheduled CredØ Reviewer pass"
+  default_prompt: "Use $project-reviewer for one authorized CredØ Reviewer pass."
+
+policy:
+  allow_implicit_invocation: false

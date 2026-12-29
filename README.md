@@ -70,11 +70,10 @@ Connector-only runs use available CI evidence.
 
 ## Repository delivery
 
-Use `$project-orchestrator` for one authorized delivery cycle. The
-[orchestrator](.agents/skills/project-orchestrator/SKILL.md) delegates review
-of open PRs, then selects work from the [repository queue](worklog/WORKFLOW.md#repository-queue).
-A Planner proposes a task in a planning PR. Questions go to the moderator on
-a draft. After review and merge, a later pass can assign the contract to a
-Developer. Independent review gates routine merges. Delegation and
-repository access are required for autonomous delivery. The private
-daily schedule is configured separately from the repository.
+Five [scheduled roles](worklog/DELIVERY.md) share the [repository queue](worklog/WORKFLOW.md#repository-queue).
+The Analyst proposes milestone plans to the Mentor and prepares tasks. The
+Advisor answers technical questions. The Developer implements reviewed plans.
+The Reviewer alone merges after all questions and checks are settled.
+The Coordinator reports progress each evening. The Mentor approves milestone
+plans and resolves irreconcilable conflicts. Personal schedules live outside
+the repository.

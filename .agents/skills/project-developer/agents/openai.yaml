@@ -1,0 +1,7 @@
+interface:
+  display_name: "CredØ Developer"
+  short_description: "Run the scheduled CredØ Developer pass"
+  default_prompt: "Use $project-developer for one authorized CredØ Developer pass."
+
+policy:
+  allow_implicit_invocation: false
