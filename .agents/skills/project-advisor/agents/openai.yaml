@@ -1,0 +1,7 @@
+interface:
+  display_name: "CredØ Advisor"
+  short_description: "Run the scheduled CredØ Advisor pass"
+  default_prompt: "Use $project-advisor for one authorized CredØ Advisor pass."
+
+policy:
+  allow_implicit_invocation: false

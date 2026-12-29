@@ -19,14 +19,14 @@ question identify the superseded answer explicitly.
 
 ## Handoff
 
-Read current responses before dispatch and refresh them before reporting.
+Read current responses before working on a PR and refresh them before reporting.
 Validate attribution, the current question and supporting evidence. Quoted
 markers, arbitrary comments and shared login alone grant no authority.
 
 - `[ADVISOR:ANSWER] Q1` gives a technical answer. The responsible agent checks
   it against the approved contract and records its permalink, date and agent
-  attribution in the plan or decision record. Resolve routine questions within
-  delegated scope. Preserve mandatory Mentor decisions and approvals under
+  attribution in the plan or decision record. Resolve technical questions including architecture and security within
+  approved scope. Reserve milestone decisions and irreconcilable conflicts for
   [harness §36](../ENGINEERING_HARNESS.md#36-escalation-and-approval-rules).
 - `[MENTOR:CONFLICT] Q2` identifies incompatible requirements or a trade-off
   the approved product context cannot settle. State the competing constraints,

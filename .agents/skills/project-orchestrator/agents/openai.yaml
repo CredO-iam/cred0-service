@@ -1,7 +1,0 @@
-interface:
-  display_name: "CredØ Project Orchestrator"
-  short_description: "Delegate repository planning, review and delivery"
-  default_prompt: "Use $project-orchestrator to run one CredØ delivery cycle."
-
-policy:
-  allow_implicit_invocation: false

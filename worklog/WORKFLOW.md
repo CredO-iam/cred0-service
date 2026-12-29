@@ -14,20 +14,28 @@ index row. Follow the operator's current priorities and keep deferred work open.
 
 ## Repository queue
 
-The [orchestrator](../.agents/skills/project-orchestrator/SKILL.md) owns manual
-and scheduled dispatch. Use task files on main as the queue. Read historical
+Follow the [scheduled role protocol](DELIVERY.md) on every pass. Use task files on main as the queue. Read historical
 `NNNN_GITHUB_TASK.md` files in place. Never dispatch a legacy record solely
 because its index row is missing. Require an explicit reviewed Ready contract.
 A duplicate ID or contradictory state blocks that item for reconciliation.
 
 | State | Evidence | Owner |
 | --- | --- | --- |
-| Planning | Reserved plan branch and proposed task | Planner |
-| Blocked | Draft PR with an unanswered decision | Moderator |
-| Ready | Reviewed task and plan merged on main with prerequisites satisfied | Orchestrator |
-| In progress | Reserved implementation branch | Developer |
-| In review | Open non-draft PR, including requested changes | Author and independent Reviewer |
-| Done | Merged implementation, verified acceptance, report and index row | Orchestrator |
+| PLANNING | Reserved plan branch and proposal | Analyst |
+| AWAITING_ADVICE | Draft with unresolved technical questions | Advisor |
+| AWAITING_MENTOR | Milestone plan or irreconcilable conflict | Mentor |
+| PLAN_REVIEW | Open planning PR ready for review | Reviewer |
+| READY | Reviewed task and plan merged on main with prerequisites satisfied | Developer |
+| IN_PROGRESS | Reserved implementation branch | Developer |
+| CODE_REVIEW | Open delivery PR ready for review | Reviewer |
+| CHANGES_REQUESTED | Unresolved findings | Analyst or Developer |
+| BLOCKED | Operational blocker or dependency | Owning role |
+| DONE | Merged delivery, verified acceptance, report and index | Reviewer |
+
+Read existing mixed-case states as equivalents. Derive interim states from
+PRs and claims. Treat older generic operator sign-offs as technical questions
+under §36 unless they concern milestone approval or a genuine conflict.
+Keep explicit product constraints and unresolved decisions in effect.
 
 Branch and PR state overlay the last merged task status. Planning authors set
 the proposed status to Ready only after resolving blockers. Developers set Done

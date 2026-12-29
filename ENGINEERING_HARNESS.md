@@ -150,20 +150,8 @@ The goal is to maximize parallelism without sacrificing consistency.
 
 ## 3.5. Human-in-the-Loop Decisions
 
-Human involvement should be triggered by uncertainty, not by routine workflow.
-
-The human should be involved when:
-
-* product requirements are ambiguous;
-* multiple valid interpretations exist;
-* product priorities affect the decision;
-* requirements conflict;
-* a significant scope decision is required;
-* a major architectural choice depends on product intent;
-* an irreversible or high-impact decision is required;
-* AI cannot safely infer the correct behavior.
-
-The human should not be interrupted for routine implementation choices that can be derived from existing project principles.
+The Mentor shapes and approves milestone plans and resolves irreconcilable
+conflicts. Technical choices within approved scope follow §36.
 
 ---
 
@@ -243,9 +231,9 @@ Its first responsibility is to establish a structured process.
 
 ---
 
-## 5.2. Planning Agent
+## 5.2. Analyst
 
-The Planning Agent transforms high-level goals into executable engineering work.
+The Analyst transforms high-level goals into executable engineering work.
 
 Responsibilities include:
 
@@ -261,9 +249,9 @@ Responsibilities include:
 
 ---
 
-## 5.3. Architecture Agent
+## 5.3. Architecture expertise
 
-The Architecture Agent is responsible for technical design.
+The Advisor supplies architecture guidance. The Developer records approved technical designs.
 
 Responsibilities may include:
 
@@ -279,7 +267,7 @@ Responsibilities may include:
 
 Architecture decisions should be based on established product requirements and project principles.
 
-The Architecture Agent must not silently invent critical product requirements.
+Keep technical design within the approved milestone.
 
 ---
 
@@ -321,24 +309,11 @@ AI review should be performed before the work is considered complete.
 
 ---
 
-## 5.6. Orchestrator
+## 5.6. Coordinator
 
-The Orchestrator coordinates the overall engineering process.
-
-Responsibilities may include:
-
-* monitoring project state;
-* tracking dependencies;
-* identifying ready tasks;
-* assigning tasks to agents;
-* detecting blocked work;
-* triggering downstream work;
-* coordinating parallel agents;
-* identifying required human decisions;
-* propagating decisions;
-* maintaining consistency between planning and execution.
-
-The exact architecture of the Orchestrator is a subject for Phase 0 design.
+Independent schedules trigger the roles in §35. The Coordinator observes
+queue health, tracks dependencies and reports stalled work, pending milestone
+approval and unresolved conflicts. It has no dispatch or merge authority.
 
 ---
 
@@ -641,15 +616,7 @@ The Mentor Inbox is the primary conceptual entry point for the human.
 
 It should show only items requiring human attention.
 
-Possible categories include:
-
-* Blocking Questions;
-* Product Decisions;
-* Architecture Decisions;
-* Approval Requests;
-* High-Risk Changes;
-* Critical Reviews;
-* Escalations.
+Include only milestone plans pending approval and irreconcilable conflicts.
 
 The system should proactively notify the Mentor when an action is required.
 
@@ -714,7 +681,7 @@ Potential parallel workstreams may include:
 * architecture;
 * developer tooling.
 
-The Orchestrator should coordinate these workstreams.
+The scheduled roles coordinate through the shared queue.
 
 ---
 
@@ -953,21 +920,8 @@ AI may independently make routine technical decisions when they:
 * do not conflict with established architecture;
 * do not create significant irreversible consequences.
 
-AI should escalate decisions involving:
-
-* product behavior;
-* user experience with significant impact;
-* scope;
-* security requirements;
-* compliance;
-* major architecture;
-* irreversible data changes;
-* significant operational consequences.
-
-The goal is to avoid both extremes:
-
-* AI asking the human about every minor detail;
-* AI silently making decisions that belong to the product owner.
+Use §36 for technical decisions, milestone approval and irreconcilable conflicts.
+Merge authority does not grant deployment or destructive operational permissions.
 
 ---
 
@@ -977,7 +931,7 @@ The entire engineering harness is based on a continuous loop:
 
 > Plan
 > → Discover Unknowns
-> → Ask Mentor
+> → Consult Advisor and apply §36
 > → Record Decision
 > → Update Context
 > → Decompose
@@ -1234,7 +1188,7 @@ At minimum, a task is `Ready` only when it has:
 ## 31.2. Task Completion
 
 An agent may mark a task complete when its acceptance criteria and applicable
-Definition of Done checks are satisfied. The Orchestrator reconciles the task
+Definition of Done checks are satisfied. The Reviewer reconciles the task
 with the linked Pull Request, review result, and CI status before treating it
 as complete and releasing dependent work.
 
@@ -1407,63 +1361,29 @@ and workflow metadata, but the semantics must remain stable.
 
 # 35. Repository orchestration
 
-A manual or scheduled Orchestrator reads the trusted default branch and open
-pull requests. It captures eligible tasks at the start of each pass, delegates
-review independently of authorship, then dispatches eligible work. Use the
-[project workflow](worklog/WORKFLOW.md) for branch claims and transitions.
+Independent scheduled roles share the [delivery protocol](worklog/DELIVERY.md).
+The Analyst owns planning and refinement. The Advisor answers questions.
+The Developer owns implementation and fixes. The Reviewer independently
+checks and merges eligible PRs. The Coordinator audits the queue read-only.
 
-## 35.1. Planning
-
-Delegate one uncovered requirement to a Planner. The Planner writes a task,
-plan and measurable checks. Questions go to the moderator on a draft PR.
-Record decisions in version control before requesting review. A merged planning
-PR makes the task eligible for evaluation on a subsequent pass.
-
-## 35.2. Delivery
-
-Claim work exclusively before dispatch. Delegate to a Developer with the
-required capabilities and the merged acceptance contract. Resume existing
-work on its branch. Reviewers return actionable findings to the author.
-
-## 35.3. Review and completion
-
-An independent Reviewer evaluates each current revision against its own
-contract. Approval and merge require applicable quality gates, repository
-rules and any mandatory moderator decisions. A planning merge proves only
-that the contract was accepted. An implementation merge requires evidence
-of acceptance and a report before dependents can proceed.
-
-## 35.4. Starting dependent work
-
-On each pass, recheck all predecessors, blockers, decisions, capabilities
-and active claims. Continue independent work when another task is blocked.
+Each author revisits existing PRs before new work. Only a merged plan can
+release implementation. Only a verified delivery can release dependents.
+Use the current repository snapshot, claims and actual evidence at each pass.
 
 ---
 
 # 36. Escalation and Approval Rules
 
-AI may decide routine implementation details when they preserve product
-behavior, scope, security requirements, and established architecture.
+The Analyst submits each new or revised milestone plan to the Mentor for
+definition and explicit approval. Keep the affected proposal in draft until
+approved. Unchanged approved scope remains available.
 
-Mentor input is mandatory when a decision:
-
-- changes product behavior or scope;
-- resolves an ambiguous product requirement;
-- introduces or changes a security or compliance requirement;
-- affects the architecture;
-- creates a public API or extension contract;
-- can materially influence future product development;
-- creates an irreversible or high-impact consequence.
-
-Critical approval is additionally required before merging changes that:
-
-- establish or change a foundational architecture;
-- alter authentication, authorization, token, or security boundaries;
-- perform irreversible data or migration operations;
-- change release scope or declare a milestone complete.
-
-The escalation record must identify the affected work and block only the
-dependent branch. Independent work continues.
+Within approved scope, authors apply verified Advisor answers and document
+decisions. Even for architecture and security, the Reviewer may merge once
+all questions are resolved and applicable checks pass. The Mentor intervenes
+only for milestone planning and irreconcilable conflicts. Record the competing
+constraints, decision, source and affected work. Continue unrelated work.
+Operational failures require repair and fresh checks.
 
 ---
 
@@ -1485,7 +1405,7 @@ Additional gates apply by task type:
 | Backend or frontend behavior | Automated tests for changed logic and integration checks where applicable |
 | Authentication, authorization, tokens, credentials, or security configuration | Security-focused review and relevant negative-path tests |
 | Public API or extension point | Contract compatibility review and documentation |
-| Architecture or cross-cutting change | Approved ADR and critical Mentor approval |
+| Architecture or cross-cutting change | Reviewed ADR and independent verification |
 | Deployment, configuration, or operational change | Reproducible validation and operational documentation |
 | Documentation-only change | Link/consistency review and traceability validation |
 
@@ -1505,7 +1425,7 @@ following items remain to be selected or implemented:
 - the available agent types and capability registry;
 - recovery of abandoned task claims;
 - the CI checks for each repository layer;
-- the first working Orchestrator workflow;
+- verification of scheduled handoffs;
 - the minimum MVP scope of the harness itself.
 
 The final item must be prepared interactively rather than assumed from this
