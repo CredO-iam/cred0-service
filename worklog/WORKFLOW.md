@@ -35,6 +35,9 @@ in the delivery diff when checks pass. Both transitions take effect after merge.
 Closed unmerged work requires an explicit requeue decision. Keep decisions and
 dependencies in the files. Never infer approval from elapsed time.
 
+Follow the [PR answer protocol](PR_ANSWERS.md) for technical questions,
+verified Mentor decisions and conflict alerts.
+
 ## Plan and assign
 
 1. Before implementation allocate the next four-digit ID above every numbered
