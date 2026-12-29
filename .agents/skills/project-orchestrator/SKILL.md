@@ -28,7 +28,10 @@ and §36 critical merges for explicit moderator approval of the revision.
    check `gh api --hostname github.com user --jq .login`. On mismatch run
    `gh auth switch --hostname github.com --user ilyako87` and verify again.
    Stop GitHub operations on verification failure.
-3. Delegate every open PR to a Reviewer, including triage of drafts. Reconcile
+3. Apply the [PR answer protocol](../../../worklog/PR_ANSWERS.md) before
+   dispatch and again before the final summary. Include active Mentor conflicts
+   within two sentences even on partial runs. Delegate every open PR to a
+   Reviewer, including triage of drafts. Reconcile
    findings and decisions before new work. Route requested changes to the
    original role only on authorized plan or implementation branches.
    Keep unrelated and external PRs read-only. Skip unchanged reviews and repeated
@@ -67,8 +70,9 @@ outcome. Include owner, dependencies by ID, blockers, affected paths, tests,
 limits and originating requirement. Keep implementation out of the planning PR.
 
 For an unresolved question create NNNN_DECISION_REQUEST.md per §33.3, mark
-Blocked and open a draft PR. Mention @ilyako87 once per unresolved question
-with options, recommendation and impact. Record the moderator's explicit
+Blocked and open a draft PR. Number the questions and include options,
+recommendation and impact. Process routine advisor answers on this branch.
+For mandatory decisions request and record the moderator's explicit
 answer, source and date, propagate it and clear resolved blockers before
 marking the PR ready. On a shared account distinguish an operator response
 from automation commentary. Ask privately if attribution is ambiguous.
