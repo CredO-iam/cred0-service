@@ -31,4 +31,8 @@ automatic merge of a delivery PR still require runtime evidence.
 
 Both skill validators, staged whitespace, local links and independent re-review
 passed. The Planner prepared a blocked contract, plan and decision record in
-an isolated checkout. Moderator review of governance changes remains pending.
+an isolated checkout. Moderator review was pending at handoff.
+
+## 2026-12-29 · Delivery reconciliation
+
+[PR 12](https://github.com/CredO-iam/cred0-service/pull/12) merged into main on 2026-12-28. The repository queue was integrated. [Task 0017](0017_AGENT_REPORT.md) subsequently replaced the dispatcher with five scheduled roles.

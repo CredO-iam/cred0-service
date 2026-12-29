@@ -6,9 +6,15 @@ description: Plan CredØ milestones and tasks or refine existing planning PRs af
 Follow [scheduled delivery](../../../worklog/DELIVERY.md) and its claims.
 Use the scheduled slot in Berlin. If mode is uncertain, refine only.
 
+## Start of a full pass
+
+First [reconcile deliveries](../../../worklog/WORKFLOW.md#reconcile-before-planning),
+even when the Ready queue is full. Keep unresolved acceptance gaps out of
+new implementation assignments. Skip this scan during refinement.
+
 ## Both passes
 
-First revisit open milestone and plan PRs. Resolve branch conflicts and
+Revisit open milestone, planning and reconciliation PRs. Resolve branch conflicts and
 review feedback on the existing branch. Apply verified technical answers,
 including security and architecture choices, to the decision record and
 task with attribution, date and source. Reconcile older templates that

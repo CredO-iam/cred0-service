@@ -8,6 +8,11 @@ PRs, including drafts for triage. Stay independent of authorship. Read the
 actual base and head, full diff, acceptance contract, decisions, comments,
 review threads, check results and any relevant reports.
 
+- For reconcile/worklog-NNNN branches (including retry suffixes), check
+  [reconciliation](../../../worklog/WORKFLOW.md#reconcile-before-planning)
+  against the linked merged PRs. Permit only index and numbered report
+  corrections. Reject duplicate credit or lost validation gaps. These
+  maintenance PRs need no separate delivery task or index entry.
 - For plans, validate traceability, unique scope, dependencies, readiness
   and measurable tests. For milestone proposals require the Mentor's
   explicit approval of the current revision. Any substantive revision
@@ -21,7 +26,7 @@ review threads, check results and any relevant reports.
   Apply the workflow gates to every change, including workflow PRs.
 - Review unrelated PRs read-only. Merge only verified in-scope, same-repo
   PRs to main with matching task and branch (plan/NNNN, implement/NNNN,
-  task/NNNN-description or milestones/plan with optional numeric suffix). Hold drafts, conflicts,
+  task/NNNN-description, reconcile/worklog-NNNN or milestones/plan with optional numeric suffix). Hold drafts, conflicts,
   unanswered questions, open discussions, outstanding change requests,
   missing required approvals, failed, unavailable or pending applicable
   checks. When CI is unconfigured independently verify all applicable

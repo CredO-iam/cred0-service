@@ -16,3 +16,7 @@ schedule. The next scheduled delivery remains unobserved.
 Independent review covered a recent merge, a review request, a draft, an
 unresolved hold and missing data. Aligned the coordinator's invocation prompt.
 Both skill validators, local link checks and staged whitespace passed.
+
+## 2026-12-29 · Delivery reconciliation
+
+[PR 18](https://github.com/CredO-iam/cred0-service/pull/18) merged into main on 2026-12-29. The brief reporting contract applies to the evening Coordinator digest under [task 0017](0017_AGENT_REPORT.md).
