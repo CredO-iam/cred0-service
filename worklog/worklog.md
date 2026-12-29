@@ -11,3 +11,4 @@
 | 0007 | 2026-11-21 | [Rename the engineering harness](0007_AGENT_REPORT.md) |
 | 0008 | 2026-11-22 | [Restore the lessons-learned skill](0008_AGENT_REPORT.md) |
 | 0010 | 2026-12-28 | [Review MVP progress with the project coordinator](0010_AGENT_REPORT.md) |
+| 0015 | 2026-12-29 | [Shorten operator PR summaries](0015_AGENT_REPORT.md) |
