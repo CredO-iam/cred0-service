@@ -55,10 +55,11 @@ and §36 critical merges for explicit moderator approval of the revision.
    orphaned claim for recovery. Never take it over automatically.
 
 If inventory, delegation, credentials or tools are unavailable, skip affected
-writes and explain the missing capability. Never simulate an independent review.
-Finish with the [coordinator](../project-coordinator/SKILL.md) report, listing
-assignments, PRs, reviewed SHAs, merge results and pending decisions in Russian.
-Its read-only rules apply to the reporting step.
+writes and track the missing capability internally. Never simulate an independent review.
+Finish every pass, including partial runs, with only the
+[operator summary](../project-coordinator/SKILL.md#operator-summary) in Russian.
+Apply the coordinator's read-only rules during reporting. Keep full revision
+identifiers and findings in the review and task records.
 
 ## Planner
 

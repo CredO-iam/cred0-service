@@ -62,11 +62,11 @@ proxy routing or TLS. Discovery and token issuance remain planned.
 
 Ask Codex to `Use $project-coordinator to review CredØ progress` in a checkout
 of this repository. The [coordinator](.agents/skills/project-coordinator/SKILL.md)
-returns a private dashboard with milestone evidence, owner decisions and next
-actions. A scheduled task can read the same instructions from main through GitHub.
+summarizes merges from the last 24 hours and PRs awaiting review in one or two
+sentences. Ask explicitly for a detailed dashboard. A scheduled task can read the same instructions from main through GitHub.
 For fresh tests and builds, provide an isolated main checkout with Java 21,
 the Gradle wrapper JAR or matching Gradle installation, Node.js and npm.
-Connector-only runs report available CI evidence and skipped checks.
+Connector-only runs use available CI evidence.
 
 ## Repository delivery
 
@@ -75,6 +75,6 @@ Use `$project-orchestrator` for one authorized delivery cycle. The
 of open PRs, then selects work from the [repository queue](worklog/WORKFLOW.md#repository-queue).
 A Planner proposes a task in a planning PR. Questions go to the moderator on
 a draft. After review and merge, a later pass can assign the contract to a
-Developer. Independent review gates routine merges. A runtime without
-delegation or repository access reports blocked operations. The private
+Developer. Independent review gates routine merges. Delegation and
+repository access are required for autonomous delivery. The private
 daily schedule is configured separately from the repository.
