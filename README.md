@@ -72,7 +72,9 @@ Connector-only runs use available CI evidence.
 
 Five [scheduled roles](worklog/DELIVERY.md) share the [repository queue](worklog/WORKFLOW.md#repository-queue).
 The Analyst proposes milestone plans to the Mentor and prepares tasks. The
-Advisor answers technical questions. The Developer implements reviewed plans.
+Advisor answers technical questions. The Developer implements reviewed plans,
+including architecture decisions. The Analyst checks [planning handoffs](worklog/WORKFLOW.md#planning-handoff)
+for merged plans that never reached the queue.
 The Reviewer alone merges after all questions and checks are settled.
 The Coordinator reports progress each evening. The Mentor approves milestone
 plans and resolves irreconcilable conflicts. Personal schedules live outside
