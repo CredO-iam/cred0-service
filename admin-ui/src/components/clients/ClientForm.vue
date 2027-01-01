@@ -131,6 +131,9 @@ const generateClientSecret = () => {
             Generate secret
           </button>
         </div>
+        <p v-if="props.isEditing" class="mb-1 text-xs opacity-70">
+          Leave blank to keep the current secret.
+        </p>
         <input
           :value="props.modelValue.clientSecret"
           type="text"

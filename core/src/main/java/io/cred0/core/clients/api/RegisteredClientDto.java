@@ -8,7 +8,6 @@ public record RegisteredClientDto(
         String id,
         String clientId,
         Instant clientIdIssuedAt,
-        String clientSecret,
         Instant clientSecretExpiresAt,
         String clientName,
         Set<String> clientAuthenticationMethods,

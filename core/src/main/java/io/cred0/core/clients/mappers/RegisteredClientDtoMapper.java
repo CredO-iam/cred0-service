@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import io.cred0.core.clients.api.RegisteredClientDto;
+import io.cred0.core.clients.api.RegisteredClientRequest;
 import lombok.NoArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
@@ -23,7 +24,6 @@ public final class RegisteredClientDtoMapper {
                 client.getId(),
                 client.getClientId(),
                 client.getClientIdIssuedAt(),
-                client.getClientSecret(),
                 client.getClientSecretExpiresAt(),
                 client.getClientName(),
                 RegisteredClientMapper.toClientAuthenticationMethodValues(client.getClientAuthenticationMethods()),
@@ -36,7 +36,7 @@ public final class RegisteredClientDtoMapper {
         );
     }
 
-    public static RegisteredClient toRegisteredClient(RegisteredClientDto dto) {
+    public static RegisteredClient toRegisteredClient(RegisteredClientRequest dto, String encodedSecret) {
         String clientIdToUse = dto.clientId();
         String clientNameToUse = dto.clientName();
         if (!StringUtils.hasText(clientIdToUse)) {
@@ -52,8 +52,8 @@ public final class RegisteredClientDtoMapper {
                 .clientName(clientNameToUse)
                 .clientIdIssuedAt(dto.clientIdIssuedAt() != null ? dto.clientIdIssuedAt() : Instant.now());
 
-        if (StringUtils.hasText(dto.clientSecret())) {
-            builder.clientSecret(dto.clientSecret());
+        if (StringUtils.hasText(encodedSecret)) {
+            builder.clientSecret(encodedSecret);
         }
         if (dto.clientSecretExpiresAt() != null) {
             builder.clientSecretExpiresAt(dto.clientSecretExpiresAt());
@@ -83,11 +83,11 @@ public final class RegisteredClientDtoMapper {
         return builder.build();
     }
 
-    private static @NonNull TokenSettings toTokenSettings(RegisteredClientDto dto) {
+    private static @NonNull TokenSettings toTokenSettings(RegisteredClientRequest dto) {
         return (dto.tokenSettings() == null || dto.tokenSettings().isEmpty()) ? TokenSettings.builder().build() : TokenSettings.withSettings(dto.tokenSettings()).build();
     }
 
-    private static @NonNull ClientSettings toClientSettings(RegisteredClientDto dto) {
+    private static @NonNull ClientSettings toClientSettings(RegisteredClientRequest dto) {
         return (dto.clientSettings() == null || dto.clientSettings().isEmpty()) ? ClientSettings.builder().build() : ClientSettings.withSettings(dto.clientSettings()).build();
     }
 

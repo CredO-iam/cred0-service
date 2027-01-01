@@ -52,12 +52,11 @@ Core domain type: `org.springframework.security.oauth2.server.authorization.clie
 
 ### 2.2 API Model
 
-`RegisteredClientDto` fields:
+`RegisteredClientDto` response fields:
 
 - `id`
 - `clientId`
 - `clientIdIssuedAt`
-- `clientSecret`
 - `clientSecretExpiresAt`
 - `clientName`
 - `clientAuthenticationMethods`
@@ -67,6 +66,9 @@ Core domain type: `org.springframework.security.oauth2.server.authorization.clie
 - `scopes`
 - `clientSettings`
 - `tokenSettings`
+
+`RegisteredClientRequest` accepts the same fields plus the write-only `clientSecret` input.
+The response DTO never contains plaintext or encoded client-secret material.
 
 Mapper rules in `RegisteredClientDtoMapper`:
 
@@ -150,8 +152,10 @@ Base path: `/admin/registered-clients`
 
 `POST /admin/registered-clients`
 
-- Request body: `RegisteredClientDto`
-- Persists via `JpaRegisteredClientRepository.save`
+- Request body: `RegisteredClientRequest`
+- A nonblank `clientSecret` is encoded with the configured `PasswordEncoder` before persistence.
+- When updating, an omitted or blank `clientSecret` preserves the stored encoded value; a nonblank value replaces it.
+- Persists via `RegisteredClientAdminService`, which delegates to `JpaRegisteredClientRepository`.
 - Response is produced from re-reading persisted entity by `id`
 - `500 Internal Server Error` if re-read fails after save
 
