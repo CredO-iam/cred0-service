@@ -147,9 +147,13 @@ Admin API responses and logs must exclude passwords, client secrets, tokens,
 and other credential values. The token endpoint returns issued tokens to the
 client as described in the developer journey above.
 
-The MVP uses an RSA signing key pair and publishes its public keys through
-JWKS. Key rotation is desirable but may be limited to a documented operational
-procedure.
+The MVP reads its persistent RSA private key from an externally configured
+read-only file. Invalid key configuration prevents startup. Keep the public
+key and its identifier stable across restarts. Publish public material only
+through JWKS. For manual rotation, prepublish the next key under a distinct
+identifier, allow cache refresh, switch signing and retain the retiring
+public key through the last token's expiry plus clock skew. Follow
+[ADR 0013](core/doc/adr/0013-signing-keys.md) for validation and rollback.
 
 Spring Actuator health, info, and metrics endpoints are required. The system
 must record a basic audit event model covering at least successful and failed
@@ -288,14 +292,15 @@ discover the MVP requirements and unresolved product decisions.
 
 ## 10. Open Product Questions
 
-Section 4.3 establishes the MVP acceptance boundary. Open design decisions include
+Section 4.3 establishes the MVP acceptance boundary. [ADR 0013](core/doc/adr/0013-signing-keys.md)
+settles RSA provisioning and rotation. Token lifetimes and allowed clock
+skew remain policy decisions. Open design decisions include
 
 - access-token format and token lifetimes;
 - refresh-token rotation and reuse detection;
 - consent behavior;
 - exact PostgreSQL schema-versioning mechanism;
 - administrator authentication and session transport;
-- RSA key storage and rotation procedure;
 - role assignment and claim naming details;
 - the post-MVP Admin UI milestone.
 
