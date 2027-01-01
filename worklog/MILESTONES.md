@@ -1,8 +1,8 @@
 # CredØ first MVP milestone plan
 
-Revision 2 · 2026-12-30 · Analyst revision after Mentor feedback on PR #20 · Approval pending
+Revision 2 · 2026-12-30 · Analyst revision after Mentor feedback on PR #20 · Approved 2026-12-31 via PR #20 comment #8259956182
 
-The Mentor's feedback on PR #20 (2026-12-29) establishes that achievement of the MVP goals is M0, with stages such as M0.1, M0.2 and so on; M1 and later begin after MVP completion. This revision groups the former MVP work under M0 stages and reserves later milestones for post-MVP scope. Record explicit approval of this revision with its date and source. A further material change requires a new revision and fresh approval. Existing work can continue under the [MVP contract](../PRODUCT_CONTEXT.md#43-first-mvp-boundary).
+The Mentor's feedback on PR #20 (2026-12-29) establishes that achievement of the MVP goals is M0, with stages such as M0.1, M0.2 and so on; M1 and later begin after MVP completion. This revision groups the former MVP work under M0 stages and reserves later milestones for post-MVP scope. The approval is retained in PR #20 and its merge record. A further material change requires a new revision and fresh approval. Existing work can continue under the [MVP contract](../PRODUCT_CONTEXT.md#43-first-mvp-boundary).
 
 ## Proposed outcomes
 
