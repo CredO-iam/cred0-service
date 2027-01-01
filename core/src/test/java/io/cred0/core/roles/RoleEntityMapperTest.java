@@ -1,5 +1,6 @@
 package io.cred0.core.roles;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -26,7 +27,7 @@ class RoleEntityMapperTest {
     }
 
     @Test
-    void toResponseDtoMapsRelationshipIds() {
+    void onlyResponseWithRelationsIncludesRelationshipIds() {
         UUID userId = UUID.randomUUID();
         UUID groupId = UUID.randomUUID();
 
@@ -44,9 +45,12 @@ class RoleEntityMapperTest {
         entity.setUsers(Set.of(user));
         entity.setGroups(Set.of(group));
 
-        RoleResponseDto response = RoleEntityMapper.toResponseDto(entity);
+        RoleResponseDto basic = RoleEntityMapper.toResponseDto(entity);
+        RoleResponseDto expanded = RoleEntityMapper.toResponseDtoWithRelations(entity);
 
-        assertEquals(userId, response.userIds().getFirst());
-        assertEquals(groupId, response.groupIds().getFirst());
+        assertEquals(List.of(), basic.userIds());
+        assertEquals(List.of(), basic.groupIds());
+        assertEquals(List.of(userId), expanded.userIds());
+        assertEquals(List.of(groupId), expanded.groupIds());
     }
 }
