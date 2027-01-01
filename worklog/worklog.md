@@ -21,3 +21,4 @@ checks. Use the [workflow](WORKFLOW.md#reconcile-before-planning) to verify DONE
 | 0016 | 2026-12-29 | [Handle technical answers and escalate conflicts](0016_AGENT_REPORT.md) |
 | 0017 | 2026-12-29 | [Schedule five delivery roles](0017_AGENT_REPORT.md) |
 | 0018 | 2026-12-29 | [Reconcile the delivery index before planning](0018_AGENT_REPORT.md) |
+| 0022 | 2027-01-01 | [Define draft decisions and backend CI](0022_AGENT_REPORT.md) |

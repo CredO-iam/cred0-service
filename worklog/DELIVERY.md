@@ -34,6 +34,41 @@ before acting. Skip unrelated or external PR writes. Keep workspaces isolated.
 Do not push directly to main, bypass rules, deploy or change permissions.
 Skip writes if required state or capabilities cannot be verified.
 
+## Draft decisions
+
+On both passes the Analyst checks each owned draft against the latest base,
+head, dependencies, answers, approvals, links, acceptance criteria, whitespace
+and applicable checks. When clear, remove stale blockers, mark the PR ready
+for review via GitHub and confirm its state. Otherwise keep it draft and
+maintain one current explanation in the body with **Blocker**, **Owner** and
+**Unblock when**. Identify the missing evidence, who can supply it and the
+observable release condition. Avoid duplicate updates. Follow claim rules and
+report inaccessible writes as operational blockers.
+
+Draft status, a draft-only hold and waiting for initial review or the author's
+own readiness cannot justify another draft cycle. For an approval record alone,
+compare the plan with the exact approved content and link the Mentor decision.
+Any actual proposal change still requires approval of that revision. During
+full planning, check independent outcomes under approved scope even when a
+milestone record is stale. Identify the specific constraint if none qualify.
+
+## Backend CI
+
+For core changes, the Developer commits code and tests, pushes the branch and
+opens a PR to main, including a draft when needed. [Backend CI](../.github/workflows/backend.yml)
+runs on PR creation, reopening, synchronization and transition to review.
+A push to an open PR triggers synchronization. For older branches, incorporate
+current main safely to pick up the workflow. Avoid empty trigger commits.
+
+The Developer checks the run for the current PR head, records its link and
+result in the PR and fixes failures on that branch. Revisit pending runs on
+the next pass. Inspect infrastructure errors separately from test failures.
+The Reviewer independently checks the workflow, current base and head, and
+the successful Java build and test job for that head. A complete CI run
+can supply build and test evidence when local setup is unavailable. Missing,
+skipped, cancelled, pending, stale or failed applicable runs block merge.
+Preserve separate UI, security and acceptance checks.
+
 ## Stalled work
 
 After 24 hours without movement or three failed revisions, the owning role
