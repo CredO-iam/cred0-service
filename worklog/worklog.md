@@ -22,3 +22,4 @@ checks. Use the [workflow](WORKFLOW.md#reconcile-before-planning) to verify DONE
 | 0017 | 2026-12-29 | [Schedule five delivery roles](0017_AGENT_REPORT.md) |
 | 0018 | 2026-12-29 | [Reconcile the delivery index before planning](0018_AGENT_REPORT.md) |
 | 0021 | 2027-01-01 | [Repair planning handoffs and release 0013](0021_AGENT_REPORT.md) |
+| 0023 | 2027-01-02 | [Check delivery rows and merge evidence independently](0023_AGENT_REPORT.md) |

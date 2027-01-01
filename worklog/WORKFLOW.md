@@ -74,12 +74,36 @@ credit for this repair. Refinement passes may update existing PRs only.
 
 ## Reconcile before planning
 
-At the start of each full pass the Analyst compares merged PRs targeting main
-with numbered tasks, reports and the index. Page through recent merges to the
-last verified delivery and backfill older discrepancies found in the files.
+At the start of each full pass the Analyst inventories merged PRs targeting
+main and checks the numbered tasks, reports and index. Page through the
+inventory. One verified recent delivery cannot establish coverage of older
+ones. Check the newest merge even if the previous pass wrote the PR.
 Match the task ID, actual diff, scope and merge evidence. Check both task
 filename conventions. Exclude open, closed unmerged, planning-only and
 milestone PRs. Keep ambiguous matches blocked for investigation.
+
+Build one entry per verified (task ID, delivery PR) pair. Use the actual
+change and original task scope. A numbered workflow delivery can also repair
+other reports. For example, PR #22 delivered 0018 and repaired seven prior
+records. It still needs its own handoff. A report touched incidentally earns
+no new delivery. Exclude pure reconcile/worklog-* repairs limited to the
+index and reports. A title containing "reconcile" cannot establish that scope.
+
+For each pair the Analyst checks both conditions independently and the
+Reviewer repeats them on the proposed result:
+
+1. Exactly one index row exists for the task.
+2. The numbered report records that specific PR as merged into main, with
+   a direct link, Berlin merge date, outcome and remaining checks. A row,
+   a reference to another PR or a pre-merge instruction to verify later
+   leaves this condition open.
+
+Check main first. For gaps, inspect the current open repair diff. Classify
+each pair once as verified on main, covered by the pending repair or still
+missing evidence or correction. Reconcile these counts with the inventory
+before claiming a clean pass. Keep incomplete coverage and ambiguous matches
+visible. Preserve valid pending edits and only add the missing evidence.
+After merge the same scan must yield no further edits for those pairs.
 
 For a missing delivery row, insert one linked entry in numeric order using
 the merge date in Europe/Berlin. Preserve existing dates and the three columns.
