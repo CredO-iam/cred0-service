@@ -8,9 +8,11 @@ Revision 1 · 2026-12-28 · Initial proposed Ready scope
 
 ## Execution steps
 
-- [ ] [Agent] Make a supplied registered-client secret write-only at the Admin API boundary, encode it with the existing `PasswordEncoder` before persistence, and preserve the stored encoded value when an update omits a replacement.
-- [ ] [Agent] Align the existing client administration UI with the write-only contract: never prefill a secret from a response, submit a replacement only when entered, and explain that a blank edit preserves the current secret.
-- [ ] [Agent] Verify response redaction, encoded persistence, preserve-and-replace update behavior and UI compilation; document the contract and delivery evidence without exposing credential values.
+- [x] [Agent] Make a supplied registered-client secret write-only at the Admin API boundary, encode it with the existing `PasswordEncoder` before persistence, and preserve the stored encoded value when an update omits a replacement.
+- [x] [Agent] Align the existing client administration UI with the write-only contract: never prefill a secret from a response, submit a replacement only when entered, and explain that a blank edit preserves the current secret.
+- [x] [Agent] Verify response redaction, encoded persistence, preserve-and-replace update behavior and UI compilation; document the contract and delivery evidence without exposing credential values.
+
+Implementation and acceptance evidence are recorded in [PR #17](https://github.com/CredO-iam/cred0-service/pull/17).
 
 ## Risks and readiness checks
 

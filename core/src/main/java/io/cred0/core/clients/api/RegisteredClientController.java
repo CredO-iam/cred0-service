@@ -3,7 +3,7 @@ package io.cred0.core.clients.api;
 import java.util.List;
 
 import io.cred0.core.clients.mappers.RegisteredClientDtoMapper;
-import io.cred0.core.clients.service.JpaRegisteredClientRepository;
+import io.cred0.core.clients.service.RegisteredClientAdminService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,12 +21,12 @@ import org.springframework.web.server.ResponseStatusException;
 @RequiredArgsConstructor
 public class RegisteredClientController {
 
-    private final JpaRegisteredClientRepository registeredClientRepository;
+    private final RegisteredClientAdminService registeredClientService;
 
 
     @GetMapping
     public RegisteredClientsResponse findAll() {
-        List<RegisteredClientDto> clients = this.registeredClientRepository.findAll()
+        List<RegisteredClientDto> clients = this.registeredClientService.findAll()
                 .stream()
                 .map(RegisteredClientDtoMapper::toDto)
                 .toList();
@@ -35,7 +35,7 @@ public class RegisteredClientController {
 
     @GetMapping("/{id}")
     public RegisteredClientDto findById(@PathVariable String id) {
-        var client = this.registeredClientRepository.findById(id);
+        var client = this.registeredClientService.findById(id);
         if (client == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Client not found: " + id);
         }
@@ -44,7 +44,7 @@ public class RegisteredClientController {
 
     @GetMapping("/by-client-id/{clientId}")
     public RegisteredClientDto findByClientId(@PathVariable String clientId) {
-        var client = this.registeredClientRepository.findByClientId(clientId);
+        var client = this.registeredClientService.findByClientId(clientId);
         if (client == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Client not found: " + clientId);
         }
@@ -52,10 +52,8 @@ public class RegisteredClientController {
     }
 
     @PostMapping
-    public RegisteredClientDto save(@RequestBody RegisteredClientDto request) {
-        var registeredClient = RegisteredClientDtoMapper.toRegisteredClient(request);
-        this.registeredClientRepository.save(registeredClient);
-        var persisted = this.registeredClientRepository.findById(registeredClient.getId());
+    public RegisteredClientDto save(@RequestBody RegisteredClientRequest request) {
+        var persisted = this.registeredClientService.save(request);
         if (persisted == null) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Client was not persisted");
         }
@@ -65,7 +63,7 @@ public class RegisteredClientController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable String id) {
-        this.registeredClientRepository.deleteById(id);
+        this.registeredClientService.deleteById(id);
     }
 
 }

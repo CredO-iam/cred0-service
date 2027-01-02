@@ -10,9 +10,12 @@ This document describes only the implemented functionality related to registered
 io.cred0.core.clients
 |- api/
 |  |- RegisteredClientController
+|  |- RegisteredClientApiExceptionHandler
+|  |- RegisteredClientRequest
 |  |- RegisteredClientDto
 |  \- RegisteredClientsResponse
 |- service/
+|  |- RegisteredClientAdminService
 |  \- JpaRegisteredClientRepository
 |- persistence/
 |  |- RegisteredClientEntity
@@ -29,6 +32,7 @@ io.cred0.core.clients
 
 ```
 HTTP -> RegisteredClientController
+     -> RegisteredClientAdminService
      -> JpaRegisteredClientRepository (implements RegisteredClientRepository)
      -> JpaRegisteredClientEntityRepository
      -> oauth2_registered_client table
@@ -38,7 +42,7 @@ HTTP -> RegisteredClientController
 
 | Conversion                                        | Mapper                         |
 |--------------------------------------------------|--------------------------------|
-| `RegisteredClientDto` -> `RegisteredClient`      | `RegisteredClientDtoMapper`    |
+| `RegisteredClientRequest` -> `RegisteredClient`  | `RegisteredClientDtoMapper`    |
 | `RegisteredClient` -> `RegisteredClientDto`      | `RegisteredClientDtoMapper`    |
 | `RegisteredClient` -> `RegisteredClientEntity`   | `RegisteredClientEntityMapper` |
 | `RegisteredClientEntity` -> `RegisteredClient`   | `RegisteredClientEntityMapper` |
@@ -52,12 +56,11 @@ Core domain type: `org.springframework.security.oauth2.server.authorization.clie
 
 ### 2.2 API Model
 
-`RegisteredClientDto` fields:
+`RegisteredClientDto` response fields:
 
 - `id`
 - `clientId`
 - `clientIdIssuedAt`
-- `clientSecret`
 - `clientSecretExpiresAt`
 - `clientName`
 - `clientAuthenticationMethods`
@@ -67,6 +70,9 @@ Core domain type: `org.springframework.security.oauth2.server.authorization.clie
 - `scopes`
 - `clientSettings`
 - `tokenSettings`
+
+`RegisteredClientRequest` accepts the same fields plus the write-only `clientSecret` input.
+The response DTO never contains plaintext or encoded client-secret material.
 
 Mapper rules in `RegisteredClientDtoMapper`:
 
@@ -150,10 +156,15 @@ Base path: `/admin/registered-clients`
 
 `POST /admin/registered-clients`
 
-- Request body: `RegisteredClientDto`
-- Persists via `JpaRegisteredClientRepository.save`
-- Response is produced from re-reading persisted entity by `id`
-- `500 Internal Server Error` if re-read fails after save
+- Request body: `RegisteredClientRequest`
+- A nonblank `clientSecret` is encoded with the configured `PasswordEncoder` before persistence.
+- When updating, an omitted, null or blank `clientSecret` retains the stored encoded value. An omitted or null `clientSecretExpiresAt` also retains its expiry. An explicit expiry updates it.
+- A nonblank `clientSecret` replaces the stored value. The replacement uses the supplied `clientSecretExpiresAt`. Omission or null gives the replacement no expiry.
+- Concurrent saves of an existing client serialize before reading the credential, so a metadata-only save uses the latest committed credential.
+- Persists via `RegisteredClientAdminService`, which delegates to `JpaRegisteredClientRepository`.
+- `200 OK` with `RegisteredClientDto` after re-reading the persisted entity by `id`.
+- `400 Bad Request` with a generic message if the request body cannot be read.
+- `500 Internal Server Error` if persistence or the subsequent re-read fails. Persistence errors return a generic message.
 
 ### 3.5 Delete
 
@@ -179,4 +190,3 @@ The application security chain requires an authenticated session for `/admin/**`
 ### 4.3 Authorization Server Runtime Endpoints
 
 The repository adapter supplies registered clients to Spring Authorization Server. The [MVP acceptance contract](../../PRODUCT_CONTEXT.md) defines the separate end-to-end checks for token issuance and OpenID Connect.
-
