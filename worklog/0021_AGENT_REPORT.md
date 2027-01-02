@@ -27,3 +27,7 @@ revisions, open delivery criteria and unique ordered index rows. Ran
 `git diff --cached --check` at the snapshot root. No application changes.
 Independent review, merge and observation of the next Developer claim remain
 pending. The ADR and runtime checks belong to later work.
+
+## 2027-01-02 · Delivery reconciliation
+
+[PR 26](https://github.com/CredO-iam/cred0-service/pull/26) merged into main on 2027-01-01. The reviewed handoff procedure and Ready correction for 0013 were integrated after independent review. The later [PR 28](https://github.com/CredO-iam/cred0-service/pull/28) records a manual Developer pass. Autonomous pickup remains unverified. Track 0013 delivery separately.

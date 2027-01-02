@@ -1196,7 +1196,7 @@ as complete and releasing dependent work.
 
 # 32. Project Management and Notifications
 
-Versioned task files, plans, decision records and reports form the queue.
+Versioned tasks, plans, decisions and PR state form the queue.
 Pull requests carry proposals, moderator questions, review and delivery evidence.
 The project workflow identifies the moderator and the scheduling mechanism.
 An external board may mirror progress. Each run must be able to reconstruct
@@ -1298,34 +1298,20 @@ An ADR is required for an approved architectural decision that can influence
 future product evolution. A Decision Request may be resolved without an ADR
 when the decision is local and non-architectural.
 
-## 33.5. Agent Report
+## 33.5. PR worklog
 
-Path: `worklog/{NNNN}_AGENT_REPORT.md`
-
-Required sections:
-
-- `Task`
-- `Agent`
-- `Started`
-- `Completed`
-- `Work Performed`
-- `Files or Components Changed`
-- `Acceptance Criteria Results`
-- `Validation Results`
-- `Known Limitations`
-- `Discovered Questions or Risks`
-- `Follow-Up Tasks`
-- `Pull Request`
-
-The report is produced before the task is considered complete and provides a
-compact handoff for review and downstream agents.
+Keep the worklog in the pull request description. Link the task, plan and
+decision records. Record ownership, changes, acceptance results, checks,
+remaining risks and next steps using the [task workflow](worklog/WORKFLOW.md#pr-worklog).
+Use GitHub metadata for dates and verify the PR number in the squash commit.
+Retain existing reports as historical evidence.
 
 ## 33.6. Mandatory Traceability
 
 The minimum traceability chain is:
 
 > Project Brief → Requirement → Decision or Task → Pull Request → Review and
-> CI → Agent Report → Phase Status
+> CI → PR worklog and merge commit → Phase Status
 
 Every task must identify its parent phase and originating requirement. Every
 Decision Request must list affected tasks and documents. Every ADR must link
