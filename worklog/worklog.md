@@ -17,7 +17,6 @@ checks. Use the [workflow](WORKFLOW.md#reconcile-before-planning) to verify DONE
 | 0010 | 2026-12-28 | [Review MVP progress with the project coordinator](0010_AGENT_REPORT.md) |
 | 0011 | 2026-12-28 | [Coordinate delivery from repository tasks](0011_AGENT_REPORT.md) |
 | 0012 | 2026-12-28 | [Configure the public origin and issuer · MERGED, full suite pending](0012_AGENT_REPORT.md) |
-| 0013 | 2027-01-02 | [Define the RSA signing key lifecycle](0013_AGENT_REPORT.md) |
 | 0015 | 2026-12-29 | [Shorten operator PR summaries](0015_AGENT_REPORT.md) |
 | 0016 | 2026-12-29 | [Handle technical answers and escalate conflicts](0016_AGENT_REPORT.md) |
 | 0017 | 2026-12-29 | [Schedule five delivery roles](0017_AGENT_REPORT.md) |
