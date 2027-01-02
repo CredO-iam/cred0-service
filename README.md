@@ -55,7 +55,8 @@ proxy routing or TLS. Discovery and token issuance remain planned.
 
 - [Registered-client API specification](core/doc/SPEC.md)
 - [Engineering process](ENGINEERING_HARNESS.md)
-- [Task workflow](worklog/WORKFLOW.md) and [completed work](worklog/worklog.md)
+- [Task workflow](worklog/WORKFLOW.md) and [PR worklogs](https://github.com/CredO-iam/cred0-service/pulls?q=is%3Apr+is%3Amerged+base%3Amain)
+- [Historical worklog](worklog/worklog.md) (read-only archive)
 - [Lessons learned from operator corrections](.agents/skills/lessons-learned/SKILL.md)
 
 ## Project status
@@ -75,7 +76,9 @@ The Analyst proposes milestone plans to the Mentor and prepares tasks. The
 Advisor answers technical questions. The Developer implements reviewed plans,
 including architecture decisions. The Analyst checks [planning handoffs](worklog/WORKFLOW.md#planning-handoff)
 for merged plans that never reached the queue.
-The Reviewer alone merges after all questions and checks are settled.
+Authors maintain the [worklog in each PR body](worklog/WORKFLOW.md#pr-worklog).
+The Reviewer alone merges after all questions and checks are settled and
+includes the PR number in every squash commit.
 The Coordinator reports progress each evening. The Mentor approves milestone
 plans and resolves irreconcilable conflicts. Personal schedules live outside
 the repository.

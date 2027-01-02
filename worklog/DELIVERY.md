@@ -13,7 +13,7 @@ earlier pass finished. Manual passes follow the same rules.
 | [Developer](../.agents/skills/project-developer/SKILL.md) | 08:00 | 11:36 | 15:12 | 18:48 | 22:24 |
 | Reviewer | 09:00 | 12:36 | 16:12 | 19:48 | 23:24 |
 
-The Analyst [reconciles merged deliveries](WORKFLOW.md#reconcile-before-planning)
+The Analyst [checks delivery PRs](WORKFLOW.md#reconcile-before-planning)
 and checks [planning handoffs](WORKFLOW.md#planning-handoff) before planning.
 The Reviewer checks that each proposed Ready task has an executable owner
 and matches its reviewed plan. The Developer owns architecture and ADR
@@ -62,8 +62,8 @@ a lock. Treat an abandoned claim as an operational recovery item. When
 neither exclusion mechanism is available, skip writes. Advisor is comment-only
 and uses the answer protocol's serialized schedule and duplicate checks.
 
-Before assigning an ID inspect numbered files, index, reserved branches and
-pending or closed plans. Claim plan/NNNN or implement/NNNN by atomic ref
+Before assigning an ID inspect numbered files, reserved branches and
+open, merged or closed PRs. Claim plan/NNNN or implement/NNNN by atomic ref
 creation from current main. Require positive creation, recheck for equivalent
 work and never adopt an unknown claim. Resume the matching open PR on its
 branch using expected-head writes. A merged planning branch releases its claim

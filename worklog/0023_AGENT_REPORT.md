@@ -23,5 +23,7 @@ is due, and #29 earns no delivery credit. Checked missing rows and duplicate
 records separately. Checked links and staged whitespace. Verified the saved
 Analyst and Reviewer prompts without altering schedules.
 
-After this task merges, the next full pass must verify 0023 itself and add
-its actual merge record if missing. The scheduled check remains unobserved.
+## 2027-01-02 · Superseded by revision 2
+
+The operator retired shared index updates. Preserve the investigation above
+as historical evidence. Continue in the [PR body](https://github.com/CredO-iam/cred0-service/pull/30).

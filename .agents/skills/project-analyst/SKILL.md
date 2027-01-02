@@ -8,13 +8,15 @@ Use the scheduled slot in Berlin. If mode is uncertain, refine only.
 
 ## Start of a full pass
 
-First [reconcile deliveries](../../../worklog/WORKFLOW.md#reconcile-before-planning),
+First [check merged deliveries](../../../worklog/WORKFLOW.md#reconcile-before-planning),
 even when the Ready queue is full. Keep unresolved acceptance gaps out of
 new implementation assignments. Skip this scan during refinement.
 
 ## Both passes
 
-Revisit open milestone, planning and reconciliation PRs. Resolve branch conflicts and
+Keep the [PR worklog](../../../worklog/WORKFLOW.md#pr-worklog) in each
+owned description. Never create a PR just to log a merge.
+Revisit open milestone, planning and existing maintenance PRs. Resolve branch conflicts and
 review feedback on the existing branch. Apply verified technical answers,
 including security and architecture choices, to the decision record and
 task with attribution, date and source. Reconcile older templates that
@@ -26,7 +28,7 @@ The refinement pass ends here. Never merge.
 
 ## Planning pass only
 
-Assess milestone exit checks against actual main, PRs and reports. If a
+Assess milestone exit checks against actual main, PR bodies and merge evidence. If a
 milestone plan is missing or needs revision, follow the Mentor approval
 protocol in scheduled delivery. Update a pending proposal in place.
 

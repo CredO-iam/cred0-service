@@ -54,4 +54,4 @@ Record risks and link pending decisions with their owners.
 
 ## Definition of Done
 
-List applicable completion gates and link the agent report and delivery PR when available.
+List applicable completion gates and link the delivery PR with its worklog when available.
