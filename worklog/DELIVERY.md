@@ -17,7 +17,7 @@ The Analyst [checks delivery PRs](WORKFLOW.md#reconcile-before-planning)
 and checks [planning handoffs](WORKFLOW.md#planning-handoff) before planning.
 The Reviewer checks that each proposed Ready task has an executable owner
 and matches its reviewed plan. The Developer owns architecture and ADR
-deliveries under the same Ready, claim and review rules as code changes.
+deliveries under the same Ready and review rules as code changes.
 When the outcome is a design document, verify the decision sources, examples,
 links and security scenarios. Defer runtime checks to the implementation
 task and keep all applicable gates for any code changes.
@@ -50,7 +50,7 @@ and applicable checks. When clear, remove stale blockers, mark the PR ready
 for review via GitHub and confirm its state. Otherwise keep it draft and
 maintain one current explanation in the body with **Blocker**, **Owner** and
 **Unblock when**. Identify the missing evidence, who can supply it and the
-observable release condition. Avoid duplicate updates. Follow claim rules and
+observable release condition. Avoid duplicate updates and
 report inaccessible writes as operational blockers.
 
 Draft status, a draft-only hold and waiting for initial review or the author's
@@ -84,27 +84,30 @@ reassesses the cause and changes its approach before retrying. The Coordinator
 tracks these conditions. Ask the Advisor about technical ambiguity. Keep
 operational blockers separate from irreconcilable choices.
 
-## Claims and retries
+## Role ownership and retries
 
-Use one active writer per role. Prefer a runtime guarantee of serialized
-runs. Otherwise acquire a role lock before writing. Use locks/<role> with
-a unique claim commit based on the previous idle tip (or main on initial
-creation). Preserve the tree. Require an atomic create or fast-forward
-from the exact observed idle SHA. Confirm ownership and reread the queue.
-Skip a busy lock or failed race. In cleanup append an idle commit only
-from your own claim SHA, with an expected-head update. Never force or delete
-a lock. Treat an abandoned claim as an operational recovery item. When
-neither exclusion mechanism is available, skip writes. Advisor is comment-only
-and uses the answer protocol's serialized schedule and duplicate checks.
+The role determines responsibility. The Analyst maintains plans, the
+Developer implements them, the Advisor answers technical questions, the
+Reviewer reviews and merges, and the Coordinator reports. Use the actual
+task, changes and PR discussion to decide what to do next.
 
-Before assigning an ID inspect numbered files, reserved branches and
-open, merged or closed PRs. Claim plan/NNNN or implement/NNNN by atomic ref
-creation from current main. Require positive creation, recheck for equivalent
-work and never adopt an unknown claim. Resume the matching open PR on its
-branch using expected-head writes. A merged planning branch releases its claim
-even if retained. A closed unmerged PR needs explicit requeue. Report orphaned
-claims and skip affected work. After an uncertain write reread before retrying.
-Avoid duplicate comments, reviews and PRs on unchanged evidence.
+Ignore historical `locks/*` refs regardless of their contents. Never read
+or update them for coordination. No role requires a reservation, service
+commit, lease, serialization guarantee or cleanup step. This supersedes
+older reservation instructions in task files and plans.
+
+Before starting, check for equivalent work in open and merged PRs. Continue
+the matching PR. Otherwise publish actual work on the appropriate branch
+(`plan/NNNN` or `implement/NNNN` for ordinary plans or deliveries).
+A branch name alone does not establish ownership or progress. If work
+exists without a PR, inspect the diff and resume matching work without
+overwriting unrelated changes. An interrupted run needs no release action.
+
+After a concurrent change or uncertain result, reread GitHub and continue
+from the latest state. Preserve contributions, use expected-head writes
+and avoid duplicate PRs, reviews and comments. A closed unmerged PR still
+requires explicit requeue. Continue unrelated work if a specific task is
+unclear. Existing role permissions and review requirements still apply.
 
 ## Milestone authority
 

@@ -794,7 +794,7 @@ The engineering harness should support isolated implementation.
 A typical flow is:
 
 1. Task becomes Ready.
-2. Development Agent claims task.
+2. Development Agent selects the task and checks for existing work.
 3. Agent creates branch.
 4. Agent implements changes.
 5. Agent writes/updates tests.
@@ -1160,7 +1160,7 @@ After the horizon is declared, agents operate autonomously:
    decisions.
 3. Agents create and refine executable tasks.
 4. A task becomes `Ready` only when its readiness criteria are satisfied.
-5. Development agents claim and execute ready tasks.
+5. Development agents implement ready tasks.
 6. Review agents and CI validate the resulting changes.
 7. Agents move tasks through the lifecycle when the applicable transition
    criteria are satisfied.
@@ -1354,7 +1354,7 @@ checks and merges eligible PRs. The Coordinator audits the queue read-only.
 
 Each author revisits existing PRs before new work. Only a merged plan can
 release implementation. Only a verified delivery can release dependents.
-Use the current repository snapshot, claims and actual evidence at each pass.
+Use the current repository snapshot, PRs and actual evidence at each pass.
 
 ---
 
@@ -1409,7 +1409,7 @@ following items remain to be selected or implemented:
 - the reporting views for repository tasks;
 - runtime support for delegated agents;
 - the available agent types and capability registry;
-- recovery of abandoned task claims;
+- resumption of interrupted work from existing changes and PRs;
 - the CI checks for each repository layer;
 - verification of scheduled handoffs;
 - the minimum MVP scope of the harness itself.
