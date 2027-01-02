@@ -17,7 +17,7 @@ Revision 1 · 2026-12-30 · Initial proposed Ready scope
 
 The task depends on the merged users/clients/roles administration foundation and can proceed independently of the merged signing-key planning contract #15 and active client-secret implementation #17. The approved MVP contract is sufficient: it explicitly requires scope administration and named initial scopes. No unresolved product or architecture decision blocks the planning contract.
 
-Before implementation, re-read main and check for an equivalent scope claim. Preserve current registered-client behavior and do not add DDL, migrations or dependencies. Keep token claims, consent and protocol endpoints for separate tasks.
+Before implementation, re-read main and check for an existing scope implementation or PR. Preserve current registered-client behavior and do not add DDL, migrations or dependencies. Keep token claims, consent and protocol endpoints for separate tasks.
 
 ## Acceptance scenarios
 

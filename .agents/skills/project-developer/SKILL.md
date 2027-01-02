@@ -10,11 +10,11 @@ review on the existing PR. If a decision is missing, open or retain a
 draft with numbered questions. Record the answer before proceeding.
 Return the draft to ready for review once blockers are cleared and checks pass.
 
-If fewer than two implementations are active (including unresolved claims,
+If fewer than two implementations are active (including work in progress,
 drafts and changes requested), take at most one reviewed Ready task from
 current main. Require satisfied dependencies and approved scope. Rank by
-operator priority, dependency impact and oldest ID. Reserve implement/NNNN
-and recheck eligibility. Never reopen completed work because documentation is missing.
+operator priority, dependency impact and oldest ID. Continue matching
+work or publish changes on `implement/NNNN`. Never reopen completed work because documentation is missing.
 
 Follow the [workflow](../../../worklog/WORKFLOW.md) for implementation,
 tests, documentation and validation trailers. Maintain the

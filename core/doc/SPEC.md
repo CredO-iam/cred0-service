@@ -158,7 +158,9 @@ Base path: `/admin/registered-clients`
 
 - Request body: `RegisteredClientRequest`
 - A nonblank `clientSecret` is encoded with the configured `PasswordEncoder` before persistence.
-- When updating, an omitted or blank `clientSecret` preserves the stored encoded value; a nonblank value replaces it.
+- When updating, an omitted, null or blank `clientSecret` retains the stored encoded value. An omitted or null `clientSecretExpiresAt` also retains its expiry. An explicit expiry updates it.
+- A nonblank `clientSecret` replaces the stored value. The replacement uses the supplied `clientSecretExpiresAt`. Omission or null gives the replacement no expiry.
+- Concurrent saves of an existing client serialize before reading the credential, so a metadata-only save uses the latest committed credential.
 - Persists via `RegisteredClientAdminService`, which delegates to `JpaRegisteredClientRepository`.
 - `200 OK` with `RegisteredClientDto` after re-reading the persisted entity by `id`.
 - `400 Bad Request` with a generic message if the request body cannot be read.

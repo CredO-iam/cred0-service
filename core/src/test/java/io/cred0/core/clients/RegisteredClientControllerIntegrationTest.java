@@ -1,11 +1,14 @@
 package io.cred0.core.clients;
 
+import java.time.Instant;
 import java.util.concurrent.atomic.AtomicReference;
 
 import io.cred0.core.clients.persistence.JpaRegisteredClientEntityRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.system.CapturedOutput;
@@ -34,6 +37,8 @@ class RegisteredClientControllerIntegrationTest {
     private static final String CLIENTS = "/admin/registered-clients";
     private static final String ID = "sample-internal-id";
     private static final String CLIENT_ID = "sample-client-id";
+    private static final Instant EXPIRED = Instant.parse("2000-01-01T00:00:00Z");
+    private static final Instant NEW_EXPIRY = Instant.parse("2099-01-01T00:00:00Z");
     private static final String ORIGINAL_SECRET = "original-client-secret-fixture";
     private static final String REPLACEMENT_SECRET = "replacement-client-secret-fixture";
 
@@ -109,6 +114,46 @@ class RegisteredClientControllerIntegrationTest {
                 originalEncoding, replacementEncoding);
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"", ", \"clientSecretExpiresAt\": null"})
+    void replacementOfExpiredSecretWithNoExpiryClearsTheOldExpiry(String expiryField) throws Exception {
+        save(body(ID, secretField(ORIGINAL_SECRET) + expiryField(EXPIRED))).andExpect(status().isOk());
+        assertThat(storedExpiry()).isEqualTo(EXPIRED);
+
+        save(body(ID, secretField(REPLACEMENT_SECRET) + expiryField)).andExpect(status().isOk());
+
+        assertThat(storedExpiry()).isNull();
+        assertThat(passwordEncoder.matches(REPLACEMENT_SECRET, storedSecret())).isTrue();
+    }
+
+    @Test
+    void retainingTheSecretPreservesItsExpiryWhenNoNewExpiryIsSpecified() throws Exception {
+        save(body(ID, secretField(ORIGINAL_SECRET) + expiryField(EXPIRED))).andExpect(status().isOk());
+        String originalEncoding = storedSecret();
+
+        save(body(ID, "")).andExpect(status().isOk());
+        assertThat(storedExpiry()).isEqualTo(EXPIRED);
+        assertThat(storedSecret()).isEqualTo(originalEncoding);
+
+        save(body(ID, ", \"clientSecret\": \"   \", \"clientSecretExpiresAt\": null")).andExpect(status().isOk());
+        assertThat(storedExpiry()).isEqualTo(EXPIRED);
+        assertThat(storedSecret()).isEqualTo(originalEncoding);
+
+        save(body(ID, expiryField(NEW_EXPIRY))).andExpect(status().isOk());
+        assertThat(storedExpiry()).isEqualTo(NEW_EXPIRY);
+        assertThat(storedSecret()).isEqualTo(originalEncoding);
+    }
+
+    @Test
+    void replacementUsesTheExplicitNewExpiry() throws Exception {
+        save(body(ID, secretField(ORIGINAL_SECRET) + expiryField(EXPIRED))).andExpect(status().isOk());
+
+        save(body(ID, secretField(REPLACEMENT_SECRET) + expiryField(NEW_EXPIRY))).andExpect(status().isOk());
+
+        assertThat(storedExpiry()).isEqualTo(NEW_EXPIRY);
+        assertThat(passwordEncoder.matches(REPLACEMENT_SECRET, storedSecret())).isTrue();
+    }
+
     @Test
     void invalidJsonAndFailedSaveKeepCredentialsOutOfErrorsAndLogs(CapturedOutput output) throws Exception {
         save(body(ID, ", \"clientSecret\": \"" + ORIGINAL_SECRET + "\"")).andExpect(status().isOk());
@@ -147,6 +192,18 @@ class RegisteredClientControllerIntegrationTest {
 
     private String storedSecret() {
         return clients.findById(ID).orElseThrow().getClientSecret();
+    }
+
+    private Instant storedExpiry() {
+        return clients.findById(ID).orElseThrow().getClientSecretExpiresAt();
+    }
+
+    private static String secretField(String secret) {
+        return ", \"clientSecret\": \"" + secret + "\"";
+    }
+
+    private static String expiryField(Instant expiry) {
+        return ", \"clientSecretExpiresAt\": \"" + expiry + "\"";
     }
 
     private static String body(String id, String secretField) {

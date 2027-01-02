@@ -1,5 +1,6 @@
 package io.cred0.core.clients.service;
 
+import java.time.Instant;
 import java.util.List;
 
 import io.cred0.core.clients.api.RegisteredClientRequest;
@@ -32,16 +33,19 @@ public class RegisteredClientAdminService {
 
     @Transactional
     public RegisteredClient save(RegisteredClientRequest request) {
-        RegisteredClient existing = StringUtils.hasText(request.id()) ? repository.findById(request.id()) : null;
-        String encodedSecret = resolveSecret(request, existing);
-        RegisteredClientRequest effectiveRequest = request.clientSecretExpiresAt() == null && existing != null
-                ? new RegisteredClientRequest(
-                        request.id(), request.clientId(), request.clientIdIssuedAt(), request.clientSecret(),
-                        existing.getClientSecretExpiresAt(), request.clientName(), request.clientAuthenticationMethods(),
-                        request.authorizationGrantTypes(), request.redirectUris(), request.postLogoutRedirectUris(),
-                        request.scopes(), request.clientSettings(), request.tokenSettings())
-                : request;
-        RegisteredClient client = RegisteredClientDtoMapper.toRegisteredClient(effectiveRequest, encodedSecret);
+        boolean replaceSecret = StringUtils.hasText(request.clientSecret());
+        String encodedSecret = replaceSecret ? passwordEncoder.encode(request.clientSecret()) : null;
+        Instant secretExpiresAt = request.clientSecretExpiresAt();
+
+        RegisteredClient existing = StringUtils.hasText(request.id()) ? repository.findByIdForUpdate(request.id()) : null;
+        if (existing != null && !replaceSecret) {
+            encodedSecret = existing.getClientSecret();
+            if (secretExpiresAt == null) {
+                secretExpiresAt = existing.getClientSecretExpiresAt();
+            }
+        }
+
+        RegisteredClient client = RegisteredClientDtoMapper.toRegisteredClient(request, encodedSecret, secretExpiresAt);
         repository.save(client);
         return repository.findById(client.getId());
     }
@@ -50,13 +54,4 @@ public class RegisteredClientAdminService {
         repository.deleteById(id);
     }
 
-    private String resolveSecret(RegisteredClientRequest request, RegisteredClient existing) {
-        if (StringUtils.hasText(request.clientSecret())) {
-            return passwordEncoder.encode(request.clientSecret());
-        }
-        if (existing != null) {
-            return existing.getClientSecret();
-        }
-        return null;
-    }
 }

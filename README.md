@@ -72,6 +72,8 @@ Connector-only runs use available CI evidence.
 ## Repository delivery
 
 Five [scheduled roles](worklog/DELIVERY.md) share the [repository queue](worklog/WORKFLOW.md#repository-queue).
+Roles coordinate through tasks and PRs without service branches or reservations.
+See [role ownership](worklog/DELIVERY.md#role-ownership-and-retries).
 The Analyst proposes milestone plans to the Mentor and prepares tasks. The
 Advisor answers technical questions. The Developer implements reviewed plans,
 including architecture decisions. The Analyst checks [planning handoffs](worklog/WORKFLOW.md#planning-handoff)

@@ -36,7 +36,8 @@ public final class RegisteredClientDtoMapper {
         );
     }
 
-    public static RegisteredClient toRegisteredClient(RegisteredClientRequest dto, String encodedSecret) {
+    public static RegisteredClient toRegisteredClient(RegisteredClientRequest dto, String encodedSecret,
+                                                       Instant secretExpiresAt) {
         String clientIdToUse = dto.clientId();
         String clientNameToUse = dto.clientName();
         if (!StringUtils.hasText(clientIdToUse)) {
@@ -55,8 +56,8 @@ public final class RegisteredClientDtoMapper {
         if (StringUtils.hasText(encodedSecret)) {
             builder.clientSecret(encodedSecret);
         }
-        if (dto.clientSecretExpiresAt() != null) {
-            builder.clientSecretExpiresAt(dto.clientSecretExpiresAt());
+        if (secretExpiresAt != null) {
+            builder.clientSecretExpiresAt(secretExpiresAt);
         }
 
         Set<String> methods = (dto.clientAuthenticationMethods() == null || dto.clientAuthenticationMethods().isEmpty())
@@ -92,4 +93,3 @@ public final class RegisteredClientDtoMapper {
     }
 
 }
-

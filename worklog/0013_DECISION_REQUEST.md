@@ -19,7 +19,7 @@ Operators control key provisioning. Token lifetime and clock skew remain separat
 
 ## Recommendation, impact and blocking scope
 
-Adopt both recommendations for the MVP. These decisions block the key lifecycle ADR, signing and JWKS implementation. Independent administration work can proceed. See the [scenario matrix](0013_TASK_PLAN.md) and Product Context §§4.3 and 10.
+Adopt both recommendations for the MVP. These decisions were prerequisites for the key lifecycle ADR, signing and JWKS implementation. Independent administration work can proceed. See the [scenario matrix](0013_TASK_PLAN.md) and Product Context §§4.3 and 10.
 
 ## Verified technical answers
 
@@ -28,4 +28,4 @@ Adopt both recommendations for the MVP. These decisions block the key lifecycle 
 
 ## Propagation status
 
-Verified technical answers are propagated to the task and plan. The follow-up ADR and Product Context update remain separate delivery work after this planning contract is reviewed and merged.
+Verified technical answers are propagated to the task and plan. [ADR 0013](../core/doc/adr/0013-signing-keys.md) and [Product Context](../PRODUCT_CONTEXT.md#43-first-mvp-boundary) now record both answers. Runtime verification follows during implementation.

@@ -1,5 +1,6 @@
 package io.cred0.core.clients;
 
+import java.time.Instant;
 import java.util.Set;
 
 import io.cred0.core.clients.api.RegisteredClientRequest;
@@ -22,7 +23,6 @@ import org.springframework.security.oauth2.server.authorization.client.Registere
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.inOrder;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
@@ -65,13 +65,16 @@ class RegisteredClientAdminServiceTest {
     @ValueSource(strings = " \t ")
     void missingOrBlankSecretPreservesTheExactStoredValue(String secret) {
         RegisteredClient existing = clientWithSecret("{bcrypt}existing-fixture");
-        when(repository.findById(existing.getId())).thenReturn(existing);
+        when(repository.findByIdForUpdate(existing.getId())).thenReturn(existing);
 
         service.save(request(existing.getId(), secret));
 
         var saved = ArgumentCaptor.forClass(RegisteredClient.class);
-        verify(repository).save(saved.capture());
+        var order = inOrder(repository);
+        order.verify(repository).findByIdForUpdate(existing.getId());
+        order.verify(repository).save(saved.capture());
         assertThat(saved.getValue().getClientSecret()).isEqualTo(existing.getClientSecret());
+        assertThat(saved.getValue().getClientSecretExpiresAt()).isEqualTo(existing.getClientSecretExpiresAt());
         verifyNoInteractions(passwordEncoder);
     }
 
@@ -80,6 +83,7 @@ class RegisteredClientAdminServiceTest {
                 .clientId("client-id")
                 .clientName("Client")
                 .clientSecret(secret)
+                .clientSecretExpiresAt(Instant.parse("2000-01-01T00:00:00Z"))
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
                 .build();
