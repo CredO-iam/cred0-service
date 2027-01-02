@@ -14,7 +14,15 @@ earlier pass finished. Manual passes follow the same rules.
 | Reviewer | 09:00 | 12:36 | 16:12 | 19:48 | 23:24 |
 
 The Analyst [reconciles merged deliveries](WORKFLOW.md#reconcile-before-planning)
-before each planning pass. The [Coordinator](../.agents/skills/project-coordinator/SKILL.md) checks queue
+and checks [planning handoffs](WORKFLOW.md#planning-handoff) before planning.
+The Reviewer checks that each proposed Ready task has an executable owner
+and matches its reviewed plan. The Developer owns architecture and ADR
+deliveries under the same Ready, claim and review rules as code changes.
+When the outcome is a design document, verify the decision sources, examples,
+links and security scenarios. Defer runtime checks to the implementation
+task and keep all applicable gates for any code changes.
+
+The [Coordinator](../.agents/skills/project-coordinator/SKILL.md) checks queue
 integrity and sends the private digest at 23:55. Only the Reviewer merges.
 The authoring role owns edits, conflict resolution, replies and validation.
 Other roles keep routine evidence in PRs and worklog.

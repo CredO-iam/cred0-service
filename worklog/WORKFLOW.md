@@ -47,6 +47,31 @@ dependencies in the files. Never infer approval from elapsed time.
 Follow the [PR answer protocol](PR_ANSWERS.md) for technical questions,
 verified Mentor decisions and conflict alerts.
 
+## Planning handoff
+
+For each implementation plan, the Analyst proposes `Status: Ready` in the
+task and names the Developer with the relevant specialty. Before approving,
+the Reviewer checks the current plan revision against the task, verifies
+dependencies and recorded answers, and returns stale ownership, status or
+unresolved blockers to the Analyst. An open planning PR stays in PLAN_REVIEW
+even if its proposed task says Ready. Only a reviewed merge releases work.
+
+On every full pass after delivery reconciliation and before counting Ready
+tasks, the Analyst checks merged plans against the task pairs on main,
+including older unclaimed plans regardless of queue capacity. Check the
+latest approved scope, review evidence, decisions and dependencies. Skip
+active claims, open deliveries and delivered tasks, including MERGED with
+pending checks. Respect closed unmerged attempts and explicit requeue rules.
+Keep uncertain or blocked items out of Ready and identify the missing evidence.
+
+For a verified stale handoff, update the existing planning correction PR or
+atomically claim the available `plan/NNNN` from current main for the same ID.
+If the ref is occupied, report the claim conflict and leave it intact.
+Limit the correction to the task and plan, link the original review and
+request fresh review. Preserve scope and open delivery criteria. Never use
+a delivery reconciliation branch, allocate another ID or grant delivery
+credit for this repair. Refinement passes may update existing PRs only.
+
 ## Reconcile before planning
 
 At the start of each full pass the Analyst compares merged PRs targeting main

@@ -4,14 +4,14 @@
 
 ## Current revision
 
-Revision 2 · 2026-12-30 · Verified Advisor answers incorporated; pending independent review.
+Revision 2 · 2026-12-30 · Verified Advisor answers incorporated; reviewed and merged in [PR #15](https://github.com/CredO-iam/cred0-service/pull/15) on 2026-12-30.
 
 ## Execution steps
 
 - [x] [Advisor] Confirm both technical options; record the dated source in the decision record.
 - [x] [Agent] Reconcile the task and plan with the answers, clear blockers and request independent review.
-- [ ] [Reviewer] Review the planning contract and traceability.
-- [ ] [Agent] After planning merge, deliver the ADR and Product Context update with a separate review.
+- [x] [Reviewer] Review the planning contract and traceability.
+- [ ] [Developer] After planning merge, deliver the ADR and Product Context update with a separate review.
 - [ ] [Agent] Verify decision traceability, examples, links and staged whitespace. Record evidence in the delivery report.
 
 ## Risks and readiness checks
