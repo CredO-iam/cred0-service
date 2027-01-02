@@ -8,11 +8,11 @@ Revision 1 · 2027-01-02 · Initial proposal under the [approved M0 revision](ht
 
 ## Execution steps
 
-- [ ] [Advisor] Answer [Q1 and Q2](0027_DECISION_REQUEST.md) with attributable technical evidence.
-- [ ] [Agent] Analyst validates the answers, records the source and ownership and requests independent planning review.
-- [ ] [Agent] Developer delivers the ADR, default and override table, refresh state rules, key-retention example and design scenarios. Trace decisions into Product Context.
+- [x] [Advisor] Answer [Q1 and Q2](0027_DECISION_REQUEST.md) with attributable technical evidence.
+- [x] [Agent] Analyst verifies both answers and records the decisions, date and source in the [decision request](0027_DECISION_REQUEST.md).
+- [ ] [Agent] Developer delivers the ADR and links it from Product Context. Document policy bounds, UserInfo validation, registration and legacy cutover, refresh-family state and transactional behavior, and the key-retention example. Walk the scenarios in the task using a fixed clock.
 - [ ] [Reviewer] Verify decision fidelity, standards and framework fit, compatibility, links, whitespace and scenario coverage.
 
 ## Risks and readiness checks
 
-Existing settings may differ from new defaults. Retention and replay choices affect expiry, persisted authorization state and concurrent refresh. Resolve the technical questions before handing off and keep implementation checks in the implementation task.
+Existing settings may differ from the selected defaults. Use the client mappers and the Spring version pinned by the build to identify compatibility and implementation prerequisites. Verify whether framework token replacement supplies the required family state and concurrency guarantees. Independent planning review and merge release the ADR task. Runtime checks belong to the implementation task.
