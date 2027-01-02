@@ -17,6 +17,8 @@ Each instance represents one security domain with its own issuer. The default di
 The Java 21 backend in [core](core/) uses Spring Boot, Spring Security and JPA. It exposes REST endpoints under `/admin/users`, `/admin/groups`, `/admin/roles` and `/admin/registered-clients`. The Vue 3 frontend in [admin-ui](admin-ui/) provides login and management screens for these resources. At startup the backend creates an initial administrator, the admins group and the system_admin role. Administrative routes currently require an authenticated session.
 
 Local development uses H2 in memory and recreates the schema at startup. The first MVP requires PostgreSQL persistence and an end-to-end Authorization Code flow with PKCE, ID token signature verification and UserInfo. The combined application image and SaaS offerings are planned deliverables.
+[ADR 0024](core/doc/adr/0024-postgresql-persistence.md) defines PostgreSQL
+initialization, same-volume restart and recovery for the future MVP deployment.
 
 Password authentication writes one INFO record to the application log for each accepted or rejected login. Filter for `event=password_authentication` and read `outcome=success` or `outcome=failure`. These records contain only the event name and outcome in their message.
 

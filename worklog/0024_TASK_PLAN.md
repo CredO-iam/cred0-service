@@ -11,9 +11,9 @@ Revision 1 · 2027-01-02 · Initial proposal for technical advice and review.
 ## Execution
 
 - [x] [Analyst] Verify [Q1](https://github.com/CredO-iam/cred0-service/pull/31#issuecomment-8299869892) against the repository rules and record the dated decision in the task.
-- [ ] [Reviewer] Independently review this planning revision before Developer handoff.
-- [ ] [Developer] Once the plan merges Ready, deliver a PostgreSQL persistence ADR and resolve the corresponding Product Context question. Specify configuration inputs, profile boundaries, volume expectations, and the schema lifecycle.
-- [ ] [Developer] Define a handoff for a later deployment task with reproducible checks for first startup, restart with retained data, an incompatible schema and an unavailable database.
+- [x] [Reviewer] [Independently reviewed revision 2](https://github.com/CredO-iam/cred0-service/pull/31#pullrequestreview-6588634313) before Developer handoff.
+- [x] [Developer] Once the plan merges Ready, deliver a PostgreSQL persistence ADR and resolve the corresponding Product Context question. See [ADR 0024](../core/doc/adr/0024-postgresql-persistence.md). Specify configuration inputs, profile boundaries, volume expectations, and the schema lifecycle.
+- [x] [Developer] Define a handoff for a later deployment task with reproducible checks for first startup, restart with retained data, an incompatible schema and an unavailable database.
 - [ ] [Reviewer] Verify traceability, supported lifecycle, examples, local links and whitespace on the delivery head.
 
 ## Scenario matrix

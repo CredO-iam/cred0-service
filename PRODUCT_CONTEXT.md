@@ -137,9 +137,11 @@ the operator-facing interface for the Admin API.
 
 PostgreSQL is the required MVP persistence target; H2 may remain available for
 demo or local test use but is not sufficient as the only MVP database.
-Schema versioning and migration strategy must be resolved during
-architecture planning without violating the repository rule against
-committing DDL or migration scripts.
+[ADR 0024](core/doc/adr/0024-postgresql-persistence.md) uses Hibernate
+create-only initialization for a verified empty PostgreSQL schema. Normal
+startup requires the supported schema version and validation. The MVP
+supports same-schema restarts and rehearses restores on a separate volume
+under the repository rule against committing DDL or migration scripts.
 
 Passwords must use BCrypt or Argon2id. Secrets and signing keys must come from
 environment variables or external configuration and must never be logged.
@@ -299,7 +301,6 @@ skew remain policy decisions. Open design decisions include
 - access-token format and token lifetimes;
 - refresh-token rotation and reuse detection;
 - consent behavior;
-- exact PostgreSQL schema-versioning mechanism;
 - administrator authentication and session transport;
 - role assignment and claim naming details;
 - the post-MVP Admin UI milestone.
