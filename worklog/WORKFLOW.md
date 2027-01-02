@@ -19,12 +19,12 @@ A duplicate ID or contradictory state blocks that item for reconciliation.
 
 | State | Evidence | Owner |
 | --- | --- | --- |
-| PLANNING | Reserved plan branch and proposal | Analyst |
+| PLANNING | Plan in preparation or draft planning PR | Analyst |
 | AWAITING_ADVICE | Draft with unresolved technical questions | Advisor |
 | AWAITING_MENTOR | Milestone plan or irreconcilable conflict | Mentor |
 | PLAN_REVIEW | Open planning PR ready for review | Reviewer |
 | READY | Reviewed task and plan merged on main with prerequisites satisfied | Developer |
-| IN_PROGRESS | Reserved implementation branch | Developer |
+| IN_PROGRESS | Implementation changes in progress or draft delivery PR | Developer |
 | CODE_REVIEW | Open delivery PR ready for review | Reviewer |
 | CHANGES_REQUESTED | Unresolved findings | Analyst or Developer |
 | BLOCKED | Operational blocker or dependency | Owning role |
@@ -32,7 +32,7 @@ A duplicate ID or contradictory state blocks that item for reconciliation.
 | DONE | Merged delivery, verified acceptance and PR evidence | Reviewer |
 
 Read existing mixed-case states as equivalents. Derive interim states from
-PRs and claims. Treat older generic operator sign-offs as technical questions
+PRs and concrete work on the task. Treat older generic operator sign-offs as technical questions
 under §36 unless they concern milestone approval or a genuine conflict.
 Keep explicit product constraints and unresolved decisions in effect.
 
@@ -56,15 +56,15 @@ even if its proposed task says Ready. Only a reviewed merge releases work.
 
 On every full pass after checking delivery PRs and before counting Ready
 tasks, the Analyst checks merged plans against the task pairs on main,
-including older unclaimed plans regardless of queue capacity. Check the
+including older plans without implementation regardless of queue capacity. Check the
 latest approved scope, review evidence, decisions and dependencies. Skip
-active claims, open deliveries and delivered tasks, including MERGED with
+implementation in progress, open deliveries and delivered tasks, including MERGED with
 pending checks. Respect closed unmerged attempts and explicit requeue rules.
 Keep uncertain or blocked items out of Ready and identify the missing evidence.
 
 For a verified stale handoff, update the existing planning correction PR or
-atomically claim the available `plan/NNNN` from current main for the same ID.
-If the ref is occupied, report the claim conflict and leave it intact.
+publish the correction for the same ID on `plan/NNNN` from current main.
+Follow [role ownership and retries](DELIVERY.md#role-ownership-and-retries).
 Limit the correction to the task and plan, link the original review and
 request fresh review. Preserve scope and open delivery criteria. Never use
 a delivery reconciliation branch, allocate another ID or grant delivery
@@ -89,7 +89,7 @@ supply context for older changes.
 ## Plan and assign
 
 1. Before implementation allocate the next four-digit ID above every numbered
-   artifact and task ID reserved in branches or PRs, including closed work.
+   artifact and task ID used in branches or PRs, including closed work.
 2. Create both `NNNN_TASK_PLAN.md` and `NNNN_TASK.md` from the
    [plan](templates/TASK_PLAN.md) and [task](templates/TASK.md) templates.
    Replace placeholders, link the pair in both directions and link the originating

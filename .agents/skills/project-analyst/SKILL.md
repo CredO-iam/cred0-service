@@ -3,7 +3,7 @@ name: project-analyst
 description: Plan CredØ milestones and tasks or refine existing planning PRs after advice and review. Use for Analyst passes only.
 ---
 
-Follow [scheduled delivery](../../../worklog/DELIVERY.md) and its claims.
+Follow [scheduled delivery](../../../worklog/DELIVERY.md) and its role responsibilities.
 Use the scheduled slot in Berlin. If mode is uncertain, refine only.
 
 ## Start of a full pass
@@ -32,10 +32,10 @@ Assess milestone exit checks against actual main, PR bodies and merge evidence. 
 milestone plan is missing or needs revision, follow the Mentor approval
 protocol in scheduled delivery. Update a pending proposal in place.
 
-Count unclaimed Ready tasks. If fewer than five, select at most two uncovered
+Count Ready tasks without implementation work. If fewer than five, select at most two uncovered
 outcomes within approved scope, ranked by dependency impact and priority.
 Do not exceed five including outstanding ready-to-merge plans. Check for
-duplicate scope and reserve each ID separately. Use the paired templates in
+duplicate scope and assign a distinct number to each task. Use the paired templates in
 [workflow](../../../worklog/WORKFLOW.md), with dependencies, owner, tests,
 origin and measurable acceptance. For unresolved questions include a numbered
 decision request and open a draft. Otherwise propose Ready in a planning PR.
