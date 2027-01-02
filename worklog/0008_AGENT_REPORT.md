@@ -19,3 +19,7 @@ The operator confirmed GitHub Copilot is retired. Moved the skill into
 .agents/skills/lessons-learned/ and updated contributor references. Verified
 the directory and skill file are stored directly, the old package is absent,
 the skill validator passes and the documentation links resolve.
+
+## 2027-01-02 · Delivery reconciliation
+
+[PR 9](https://github.com/CredO-iam/cred0-service/pull/9) merged into main on 2026-11-22. The lessons-learned skill and contributor entry points were integrated. Preserve the earlier limitation on live selection in a fresh session.

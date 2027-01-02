@@ -12,3 +12,7 @@ administrative responses and logs exclude credential values.
 Verified the local links and the section 4.3 anchor against the repository,
 and checked the staged documentation with `git diff --cached --check`.
 MVP runtime acceptance belongs to subsequent implementation tasks.
+
+## 2027-01-02 · Delivery reconciliation
+
+[PR 8](https://github.com/CredO-iam/cred0-service/pull/8) merged into main on 2026-11-22. This merge restored the MVP acceptance contract and its planning records. The original boundary date is unchanged. Runtime MVP acceptance remains separate.

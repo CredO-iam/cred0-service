@@ -7,6 +7,10 @@ import io.cred0.core.clients.service.JpaRegisteredClientRepository;
 import io.cred0.core.clients.service.RegisteredClientAdminService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -15,11 +19,12 @@ import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.argThat;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,41 +40,49 @@ class RegisteredClientAdminServiceTest {
     private RegisteredClientAdminService service;
 
     @Test
-    void createEncodesSuppliedSecretBeforePersistence() {
-        RegisteredClientRequest request = request("client-id", "new-secret");
-        RegisteredClient persisted = RegisteredClient.withId("client-id")
-                .clientId("client-id")
-                .clientName("Client")
-                .clientSecret("{bcrypt}encoded")
-                .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
-                .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
-                .build();
-        when(passwordEncoder.encode("new-secret")).thenReturn("{bcrypt}encoded");
-        when(repository.findById("client-id")).thenReturn(persisted);
+    void createEncodesOnceAndReloadsTheGeneratedId() {
+        RegisteredClient persisted = clientWithSecret("{bcrypt}encoded-fixture");
+        when(passwordEncoder.encode("new-test-secret")).thenReturn(persisted.getClientSecret());
+        when(repository.findById(anyString())).thenReturn(persisted);
 
-        RegisteredClient result = service.save(request);
+        RegisteredClient result = service.save(request(null, "new-test-secret"));
 
-        verify(passwordEncoder).encode("new-secret");
-        verify(repository).save(argThat(client -> "{bcrypt}encoded".equals(client.getClientSecret())));
-        assertSame(persisted, result);
+        var savedClient = ArgumentCaptor.forClass(RegisteredClient.class);
+        var order = inOrder(repository);
+        order.verify(repository).save(savedClient.capture());
+        RegisteredClient saved = savedClient.getValue();
+        assertThat(saved.getId()).isNotBlank();
+        assertThat(saved.getClientSecret()).isEqualTo(persisted.getClientSecret());
+        order.verify(repository).findById(saved.getId());
+        verifyNoMoreInteractions(repository);
+        verify(passwordEncoder).encode("new-test-secret");
+        verifyNoMoreInteractions(passwordEncoder);
+        assertThat(result).isSameAs(persisted);
     }
 
-    @Test
-    void blankSecretPreservesExistingEncodedValue() {
-        RegisteredClient existing = RegisteredClient.withId("client-id")
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = " \t ")
+    void missingOrBlankSecretPreservesTheExactStoredValue(String secret) {
+        RegisteredClient existing = clientWithSecret("{bcrypt}existing-fixture");
+        when(repository.findById(existing.getId())).thenReturn(existing);
+
+        service.save(request(existing.getId(), secret));
+
+        var saved = ArgumentCaptor.forClass(RegisteredClient.class);
+        verify(repository).save(saved.capture());
+        assertThat(saved.getValue().getClientSecret()).isEqualTo(existing.getClientSecret());
+        verifyNoInteractions(passwordEncoder);
+    }
+
+    private static RegisteredClient clientWithSecret(String secret) {
+        return RegisteredClient.withId("internal-id")
                 .clientId("client-id")
                 .clientName("Client")
-                .clientSecret("{bcrypt}existing")
+                .clientSecret(secret)
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
                 .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
                 .build();
-        RegisteredClientRequest request = request("client-id", " ");
-        when(repository.findById("client-id")).thenReturn(existing);
-
-        service.save(request);
-
-        verify(repository).save(any(RegisteredClient.class));
-        assertEquals("{bcrypt}existing", existing.getClientSecret());
     }
 
     private static RegisteredClientRequest request(String id, String secret) {

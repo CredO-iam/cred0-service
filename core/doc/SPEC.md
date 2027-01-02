@@ -10,9 +10,12 @@ This document describes only the implemented functionality related to registered
 io.cred0.core.clients
 |- api/
 |  |- RegisteredClientController
+|  |- RegisteredClientApiExceptionHandler
+|  |- RegisteredClientRequest
 |  |- RegisteredClientDto
 |  \- RegisteredClientsResponse
 |- service/
+|  |- RegisteredClientAdminService
 |  \- JpaRegisteredClientRepository
 |- persistence/
 |  |- RegisteredClientEntity
@@ -29,6 +32,7 @@ io.cred0.core.clients
 
 ```
 HTTP -> RegisteredClientController
+     -> RegisteredClientAdminService
      -> JpaRegisteredClientRepository (implements RegisteredClientRepository)
      -> JpaRegisteredClientEntityRepository
      -> oauth2_registered_client table
@@ -38,7 +42,7 @@ HTTP -> RegisteredClientController
 
 | Conversion                                        | Mapper                         |
 |--------------------------------------------------|--------------------------------|
-| `RegisteredClientDto` -> `RegisteredClient`      | `RegisteredClientDtoMapper`    |
+| `RegisteredClientRequest` -> `RegisteredClient`  | `RegisteredClientDtoMapper`    |
 | `RegisteredClient` -> `RegisteredClientDto`      | `RegisteredClientDtoMapper`    |
 | `RegisteredClient` -> `RegisteredClientEntity`   | `RegisteredClientEntityMapper` |
 | `RegisteredClientEntity` -> `RegisteredClient`   | `RegisteredClientEntityMapper` |
@@ -156,8 +160,9 @@ Base path: `/admin/registered-clients`
 - A nonblank `clientSecret` is encoded with the configured `PasswordEncoder` before persistence.
 - When updating, an omitted or blank `clientSecret` preserves the stored encoded value; a nonblank value replaces it.
 - Persists via `RegisteredClientAdminService`, which delegates to `JpaRegisteredClientRepository`.
-- Response is produced from re-reading persisted entity by `id`
-- `500 Internal Server Error` if re-read fails after save
+- `200 OK` with `RegisteredClientDto` after re-reading the persisted entity by `id`.
+- `400 Bad Request` with a generic message if the request body cannot be read.
+- `500 Internal Server Error` if persistence or the subsequent re-read fails. Persistence errors return a generic message.
 
 ### 3.5 Delete
 
@@ -183,4 +188,3 @@ The application security chain requires an authenticated session for `/admin/**`
 ### 4.3 Authorization Server Runtime Endpoints
 
 The repository adapter supplies registered clients to Spring Authorization Server. The [MVP acceptance contract](../../PRODUCT_CONTEXT.md) defines the separate end-to-end checks for token issuance and OpenID Connect.
-
