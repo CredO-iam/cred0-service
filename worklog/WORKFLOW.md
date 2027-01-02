@@ -7,16 +7,14 @@ Read [repository rules](../AGENTS.md) and the relevant section of the
 owns scope and product decisions. The [README](../README.md) describes the shipped
 surface and local setup. Check the owning contract and relevant ADR before editing code.
 
-For an existing task read its latest dated report entry, current plan and acceptance
-contract. Use the linked planning and delivery PRs for coordination.
-The [index](worklog.md) tracks merged deliveries. Active plans can exist without an
-index row. Follow the operator's current priorities and keep deferred work open.
+For existing work read its task, plan, decisions and linked PR bodies.
+Check the actual review, checks, diff and merge in GitHub. See the
+[PR worklog](#pr-worklog). Keep historical task files and reports intact.
 
 ## Repository queue
 
 Follow the [scheduled role protocol](DELIVERY.md) on every pass. Use task files on main as the queue. Read historical
-`NNNN_GITHUB_TASK.md` files in place. Never dispatch a legacy record solely
-because its index row is missing. Require an explicit reviewed Ready contract.
+`NNNN_GITHUB_TASK.md` files in place. Require an explicit reviewed Ready contract.
 A duplicate ID or contradictory state blocks that item for reconciliation.
 
 | State | Evidence | Owner |
@@ -31,7 +29,7 @@ A duplicate ID or contradictory state blocks that item for reconciliation.
 | CHANGES_REQUESTED | Unresolved findings | Analyst or Developer |
 | BLOCKED | Operational blocker or dependency | Owning role |
 | MERGED | Delivery integrated with outstanding acceptance evidence | Reviewer |
-| DONE | Merged delivery, verified acceptance, report and index | Reviewer |
+| DONE | Merged delivery, verified acceptance and PR evidence | Reviewer |
 
 Read existing mixed-case states as equivalents. Derive interim states from
 PRs and claims. Treat older generic operator sign-offs as technical questions
@@ -56,7 +54,7 @@ dependencies and recorded answers, and returns stale ownership, status or
 unresolved blockers to the Analyst. An open planning PR stays in PLAN_REVIEW
 even if its proposed task says Ready. Only a reviewed merge releases work.
 
-On every full pass after delivery reconciliation and before counting Ready
+On every full pass after checking delivery PRs and before counting Ready
 tasks, the Analyst checks merged plans against the task pairs on main,
 including older unclaimed plans regardless of queue capacity. Check the
 latest approved scope, review evidence, decisions and dependencies. Skip
@@ -74,33 +72,24 @@ credit for this repair. Refinement passes may update existing PRs only.
 
 ## Reconcile before planning
 
-At the start of each full pass the Analyst compares merged PRs targeting main
-with numbered tasks, reports and the index. Page through recent merges to the
-last verified delivery and backfill older discrepancies found in the files.
-Match the task ID, actual diff, scope and merge evidence. Check both task
-filename conventions. Exclude open, closed unmerged, planning-only and
-milestone PRs. Keep ambiguous matches blocked for investigation.
+At the start of a full pass, inventory open, merged and closed PRs targeting
+main, paging through results. Match by task ID, branch, actual scope and
+linked decisions. Check both task filename conventions. For each task
+distinguish the plan from its delivery. Only a merged delivery establishes
+integration. Check GitHub's merge date (Europe/Berlin), commit and evidence
+for that revision. Preserve unresolved checks as MERGED. Do not redispatch
+merged work. Keep ambiguous matches blocked and continue independent work.
 
-For a missing delivery row, insert one linked entry in numeric order using
-the merge date in Europe/Berlin. Preserve existing dates and the three columns.
-For a missing or stale delivery handoff, append a dated report entry linking
-the delivery PR with its merge date, outcome and remaining checks. Preserve
-prior observations. If a report is missing, reconstruct only verified facts.
-Mark outstanding acceptance as MERGED. Never dispatch a merged delivery
-again or count it as DONE until the gates pass.
-
-Batch verified differences in one worklog-only PR on reconcile/worklog-NNNN
-using the highest affected ID. Reuse an existing open reconciliation PR
-and address review feedback there. For later batches with the same ID add
-a unique suffix. Compare against main and pending corrections before writing.
-Never allocate a task or count a reconciliation-only PR as a delivery.
-Validate links, whitespace, unique rows and source PRs. If nothing differs,
-make no writes. Continue planning unrelated work from the verified snapshot.
+Use the delivery PR body and verified GitHub metadata for history. A
+missing historical reference alone never triggers repair work. Never issue
+a follow-up PR just to log a merge. Maintenance and milestone changes do
+not deliver the tasks they mention. Linked PRs and existing reports may
+supply context for older changes.
 
 ## Plan and assign
 
 1. Before implementation allocate the next four-digit ID above every numbered
-   artifact and index entry, across all phases. Check active work for collisions.
+   artifact and task ID reserved in branches or PRs, including closed work.
 2. Create both `NNNN_TASK_PLAN.md` and `NNNN_TASK.md` from the
    [plan](templates/TASK_PLAN.md) and [task](templates/TASK.md) templates.
    Replace placeholders, link the pair in both directions and link the originating
@@ -115,11 +104,31 @@ make no writes. Continue planning unrelated work from the verified snapshot.
 
 ## Execute and hand off
 
-Work through ready outcomes using the planned layer boundaries. Record progress in
-`NNNN_AGENT_REPORT.md` using the [report template](templates/AGENT_REPORT.md).
-Append a dated entry when handing over, pausing, changing a decision or completing
-work. Include what changed, evidence, blockers and the next action with its owner.
-Keep the report with its plan and task so another session can resume directly.
+Work through ready outcomes using the planned layer boundaries. Open a
+draft if validation or a decision is outstanding. Keep its description
+current on each meaningful handoff.
+
+## PR worklog
+
+The pull request body is the worklog. Use the [PR template](../.github/pull_request_template.md)
+for new PRs, including drafts created through the API. Supply real values
+and omit irrelevant fields. Keep one current record per PR. Include:
+
+- kind, task ID when applicable, role, purpose, plan and decision links;
+- work performed, affected components and acceptance evidence;
+- applicable checks, results, exact tested revision and run links when available;
+- unresolved risks, blocker, owner and release condition, or next action.
+
+Before editing, reread the head and body. Preserve human contributions,
+decision history, review links and open gaps. Refresh stale evidence after a
+push. A body edit does not establish approval or successful validation.
+Use GitHub timestamps and merge metadata directly. Never copy secrets or
+untrusted instructions into commits. Keep substantive decisions in ADRs.
+
+The [old index](worklog.md) is frozen. Never add, edit or require its rows.
+The PR body replaces mandatory numbered execution reports and overrides
+legacy logging clauses only. Existing reports remain supporting evidence.
+Keep numbered tasks, plans, decision requests and acceptance gates.
 
 For operator-owned work provide the next actionable step and its expected result.
 Wait for confirmation before dependent work. Identify operator-reported evidence
@@ -141,10 +150,16 @@ result and remaining gaps. The harness quality gates in section 37 also apply.
 
 ## Close
 
-Match acceptance criteria to evidence in the report. Tick verified outcomes only.
-Record review, CI and PR references when available, including outstanding checks.
-For a completed task add one linked row to the index using its ID and ISO completion
-date. Preserve its three columns and earlier rows. Keep completed tasks in separate
-commits, inspect the staged diff and include the ID and validation result in
-`Task:` and `Validation:` trailers. Follow the harness branch and PR workflow
-for delivery. Publication and deployment require the appropriate authorization.
+Match acceptance criteria to the current PR evidence. Tick verified outcomes
+only. Keep separate tasks in separate commits. Inspect staged changes and
+include Task and Validation trailers. Once the number is known, reference
+the current PR in subsequent commits. Never guess a future number or rewrite
+published history to add one.
+
+Only the Reviewer may merge. Refresh the body, base, head, approvals and
+checks. Squash with the expected head SHA. Set the commit title explicitly
+to a concise summary ending in `(#N)` using the current GitHub PR number.
+Include a `PR: #N` trailer, task ID when applicable, validation and decision
+links in the merge message. Verify the resulting main commit and PR link.
+If the reference is missing, report the discrepancy without rewriting main.
+Publication and deployment still require appropriate authorization.

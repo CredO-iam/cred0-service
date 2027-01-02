@@ -6,21 +6,19 @@ description: Independently review and merge eligible CredØ pull requests during
 Follow [scheduled delivery](../../../worklog/DELIVERY.md). Inspect all open
 PRs, including drafts for triage. Stay independent of authorship. Read the
 actual base and head, full diff, acceptance contract, decisions, comments,
-review threads, check results and any relevant reports.
+review threads, check results and the PR worklog.
 
-- For reconcile/worklog-NNNN branches (including retry suffixes), check
-  [reconciliation](../../../worklog/WORKFLOW.md#reconcile-before-planning)
-  against the linked merged PRs. Permit only index and numbered report
-  corrections. Reject duplicate credit or lost validation gaps. These
-  maintenance PRs need no separate delivery task or index entry.
+- For existing reconcile/worklog-NNNN PRs, verify historical report
+  corrections against merged PRs. Keep the archived index unchanged.
+  Record maintenance scope in the PR body without creating a delivery.
 - For plans, validate traceability, unique scope, dependencies, readiness
   and measurable tests. For milestone proposals require the Mentor's
   explicit approval of the current revision. Any substantive revision
   requires fresh approval.
 - For delivery verify implementation, regression coverage, documentation,
-  report and index against the merged plan. For an explicit operator request
+  and PR body against the merged plan. For an explicit operator request
   delivered in one task/NNNN-description PR, check its included plan, task,
-  report and index against that request. This exception does not authorize
+  and PR body against that request. This exception does not authorize
   unapproved scope or changes to milestone plans. Review architecture and security
   changes independently, checking ADRs and negative paths as applicable.
   Apply the workflow gates to every change, including workflow PRs.
@@ -39,6 +37,9 @@ approval. Reuse an unchanged verdict only while its evidence remains current.
 
 Only this role may merge. After all gates pass, including for security and
 architecture, refresh both revisions, review state, mergeability and checks.
-Squash with expected head SHA, retaining decision links in the merge record.
+Follow the [merge procedure](../../../worklog/WORKFLOW.md#close).
+Squash with expected head SHA. Set the title suffix to (#N) and include
+PR: #N in the commit message using the actual PR number. Retain decision
+links and verify the resulting main commit.
 Never use admin bypass. Verify the merge and refresh main before considering
 the next PR. On changed evidence, re-review. On uncertain outcome, reread.

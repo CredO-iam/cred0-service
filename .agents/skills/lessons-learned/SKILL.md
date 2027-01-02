@@ -15,7 +15,7 @@ description: Apply operator feedback that corrects completed work, clarifies a m
 3. Update affected active plans, templates or instructions that would still lead
    to the same mistake. Preserve completed records and link the correction to the
    original task.
-4. Add a dated entry to the current numbered agent report following the
+4. Add a dated entry to the current PR body following the
    [task workflow](../../../worklog/WORKFLOW.md). Record the feedback, the
    change, verification and any unresolved question or next action.
 5. Before resuming related work, follow the documented entry point and confirm

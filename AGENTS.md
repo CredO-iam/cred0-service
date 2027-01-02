@@ -49,6 +49,7 @@ The repository has two product layers and changes should be made in the relevant
 Read the [task workflow](worklog/WORKFLOW.md) before planning, resuming or
 closing a task. It owns the reading order, artifact formats, numbering,
 session handoff, validation commands and completion procedure.
+Keep the [worklog in the PR body](worklog/WORKFLOW.md#pr-worklog). Leave the historical index unchanged. Include the PR number in the squash commit.
 
 For corrections to completed work or recurring mistakes, apply the
 [lessons-learned skill](.agents/skills/lessons-learned/SKILL.md). If the skill
