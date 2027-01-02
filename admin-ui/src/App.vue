@@ -8,6 +8,7 @@ import ClientsPage from './components/ClientsPage.vue'
 import UsersPage from './components/UsersPage.vue'
 import GroupsPage from './components/GroupsPage.vue'
 import RolesPage from './components/RolesPage.vue'
+import ScopesPage from './components/ScopesPage.vue'
 import LoginPage from './components/LoginPage.vue'
 
 const activeView = ref('settings')
@@ -16,6 +17,7 @@ const theme = ref('light')
 const navItems = [
   { id: 'settings', label: 'Settings' },
   { id: 'clients', label: 'Clients' },
+  { id: 'scopes', label: 'Scopes' },
   { id: 'users', label: 'Users' },
   { id: 'groups', label: 'Groups' },
   { id: 'roles', label: 'Roles' },
@@ -87,6 +89,7 @@ onMounted(async () => {
         />
 
         <ClientsPage v-else-if="activeView === 'clients'" :is-dark-theme="isDarkTheme" />
+        <ScopesPage v-else-if="activeView === 'scopes'" :is-dark-theme="isDarkTheme" />
 
         <UsersPage v-else-if="activeView === 'users'" :is-dark-theme="isDarkTheme" />
         <GroupsPage v-else-if="activeView === 'groups'" :is-dark-theme="isDarkTheme" />

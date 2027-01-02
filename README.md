@@ -14,7 +14,7 @@ Each instance represents one security domain with its own issuer. The default di
 
 ## Current checkout
 
-The Java 21 backend in [core](core/) uses Spring Boot, Spring Security and JPA. It exposes REST endpoints under `/admin/users`, `/admin/groups`, `/admin/roles` and `/admin/registered-clients`. The Vue 3 frontend in [admin-ui](admin-ui/) provides login and management screens for these resources. At startup the backend creates an initial administrator, the admins group and the system_admin role. Administrative routes currently require an authenticated session.
+The Java 21 backend in [core](core/) uses Spring Boot, Spring Security and JPA. It exposes REST endpoints under `/admin/users`, `/admin/groups`, `/admin/roles`, `/admin/scopes` and `/admin/registered-clients`. The Vue 3 frontend in [admin-ui](admin-ui/) provides login and management screens for these resources. At startup the backend creates an initial administrator, the admins group and the system_admin role. Administrative routes currently require an authenticated session. The scope catalog seeds `openid`, `profile` and `email` at startup. Register additional scope names before assigning them to clients.
 
 Local development uses H2 in memory and recreates the schema at startup. The first MVP requires PostgreSQL persistence and an end-to-end Authorization Code flow with PKCE, ID token signature verification and UserInfo. The combined application image and SaaS offerings are planned deliverables.
 

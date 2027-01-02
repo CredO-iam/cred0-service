@@ -150,6 +150,7 @@ const generateClientSecret = () => {
 
       <label class="block">
         <span class="mb-1 block text-sm font-medium">Scopes (comma separated)</span>
+        <span class="mb-1 block text-xs opacity-70">Use exact names from the Scopes tab.</span>
         <input
           :value="props.modelValue.scopes"
           type="text"
@@ -204,4 +205,3 @@ const generateClientSecret = () => {
     </form>
   </div>
 </template>
-
