@@ -6,6 +6,7 @@ import java.util.Set;
 import io.cred0.core.clients.api.RegisteredClientRequest;
 import io.cred0.core.clients.service.JpaRegisteredClientRepository;
 import io.cred0.core.clients.service.RegisteredClientAdminService;
+import io.cred0.core.scopes.service.ScopeCatalogService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -37,6 +38,9 @@ class RegisteredClientAdminServiceTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
+    @Mock
+    private ScopeCatalogService scopeCatalog;
+
     @InjectMocks
     private RegisteredClientAdminService service;
 
@@ -56,6 +60,7 @@ class RegisteredClientAdminServiceTest {
         assertThat(saved.getClientSecret()).isEqualTo(persisted.getClientSecret());
         order.verify(repository).findById(saved.getId());
         verifyNoMoreInteractions(repository);
+        verify(scopeCatalog).requireRegistered(Set.of("openid"));
         verify(passwordEncoder).encode("new-test-secret");
         verifyNoMoreInteractions(passwordEncoder);
         assertThat(result).isSameAs(persisted);

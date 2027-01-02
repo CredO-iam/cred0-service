@@ -1,5 +1,6 @@
 package io.cred0.core.clients.persistence;
 
+import java.util.List;
 import java.util.Optional;
 
 import jakarta.persistence.LockModeType;
@@ -16,4 +17,6 @@ public interface JpaRegisteredClientEntityRepository extends JpaRepository<Regis
     @Query("select client from RegisteredClientEntity client where client.id = :id")
     Optional<RegisteredClientEntity> findByIdForUpdate(@Param("id") String id);
 
+    @Query("select client.scopes from RegisteredClientEntity client")
+    List<String> findPersistedScopes();
 }

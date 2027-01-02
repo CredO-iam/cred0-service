@@ -5,6 +5,7 @@ import java.util.List;
 
 import io.cred0.core.clients.api.RegisteredClientRequest;
 import io.cred0.core.clients.mappers.RegisteredClientDtoMapper;
+import io.cred0.core.scopes.service.ScopeCatalogService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.authorization.client.RegisteredClient;
@@ -18,6 +19,7 @@ public class RegisteredClientAdminService {
 
     private final JpaRegisteredClientRepository repository;
     private final PasswordEncoder passwordEncoder;
+    private final ScopeCatalogService scopeCatalog;
 
     public List<RegisteredClient> findAll() {
         return repository.findAll();
@@ -38,6 +40,7 @@ public class RegisteredClientAdminService {
         Instant secretExpiresAt = request.clientSecretExpiresAt();
 
         RegisteredClient existing = StringUtils.hasText(request.id()) ? repository.findByIdForUpdate(request.id()) : null;
+        scopeCatalog.requireRegistered(request.scopes());
         if (existing != null && !replaceSecret) {
             encodedSecret = existing.getClientSecret();
             if (secretExpiresAt == null) {

@@ -190,3 +190,40 @@ The application security chain requires an authenticated session for `/admin/**`
 ### 4.3 Authorization Server Runtime Endpoints
 
 The repository adapter supplies registered clients to Spring Authorization Server. The [MVP acceptance contract](../../PRODUCT_CONTEXT.md) defines the separate end-to-end checks for token issuance and OpenID Connect.
+
+## 5. OAuth2 scope catalog
+
+The administrative scope catalog uses the same authenticated session as
+registered-client management. Response entries have a stable UUID `id`, a
+case-sensitive OAuth2 scope-token `name`, and an optional `description`.
+
+| Request | Successful response |
+| --- | --- |
+| `GET /admin/scopes` | `200` with `{"scopes":[...]}` sorted by name. |
+| `GET /admin/scopes/{id}` | `200` with the scope entry. |
+| `POST /admin/scopes` | `201` with the created entry. |
+| `PUT /admin/scopes/{id}` | `200` with the updated entry and the same ID. |
+| `DELETE /admin/scopes/{id}` | `204` after deletion. |
+
+Create and update accept `name` and an optional `description`. Names must
+be 1–200 ASCII scope-token characters as defined by [RFC 6749 §3.3](https://www.rfc-editor.org/rfc/rfc6749#section-3.3).
+The client storage format reserves comma as its delimiter. Descriptions may
+contain up to 500 characters. Invalid input or a malformed ID returns
+`400`. A missing entry returns `404`. Duplicate names and attempts to
+rename or delete a referenced or initial scope return `409`. Descriptions
+of these scopes can still be updated. Startup creates missing `openid`,
+`profile` and `email` entries and preserves existing entries and IDs.
+
+Registered clients continue to send and receive `scopes` as a list of
+case-sensitive protocol names, which identify catalog entries. The UUID
+identifies the catalog resource in management routes. All supplied names
+must exist at save time. The comma-joined scope names must fit the current
+1,000-character storage limit. Invalid names and unknown entries return a
+generic `400` with no change to the client. Empty and omitted scopes still
+save an empty list. No client scope storage migration is required.
+
+Existing client scope strings are read unchanged. Before editing a legacy
+client with an unregistered name, create the catalog entry or omit the old
+name in the submitted list. A newly registered name also protects legacy
+references from rename and deletion. The admin UI provides a Scopes tab
+and lists the naming rule on the client form.
