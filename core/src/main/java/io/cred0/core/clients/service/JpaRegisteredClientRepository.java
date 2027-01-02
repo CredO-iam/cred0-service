@@ -30,6 +30,11 @@ public class JpaRegisteredClientRepository implements RegisteredClientRepository
         return this.repository.findById(id).map(RegisteredClientEntityMapper::toRegisteredClient).orElse(null);
     }
 
+    public RegisteredClient findByIdForUpdate(String id) {
+        Assert.hasText(id, "id cannot be empty");
+        return this.repository.findByIdForUpdate(id).map(RegisteredClientEntityMapper::toRegisteredClient).orElse(null);
+    }
+
     @Override
     public RegisteredClient findByClientId(String clientId) {
         Assert.hasText(clientId, "clientId cannot be empty");

@@ -108,7 +108,7 @@ const buildPayload = () => ({
   id: form.value.id || null,
   clientId: form.value.clientId.trim(),
   clientName: form.value.clientName.trim(),
-  clientSecret: form.value.clientSecret.trim() || null,
+  ...(form.value.clientSecret.trim() ? { clientSecret: form.value.clientSecret.trim() } : {}),
   clientAuthenticationMethods: ['client_secret_basic'],
   authorizationGrantTypes: ['client_credentials'],
   redirectUris: parseCsv(form.value.redirectUris),
@@ -157,7 +157,7 @@ const editClient = (client) => {
     id: client.id || '',
     clientId: client.clientId || '',
     clientName: client.clientName || '',
-    clientSecret: client.clientSecret || '',
+    clientSecret: '',
     scopes: toCsv(client.scopes),
     redirectUris: toCsv(client.redirectUris),
   }
