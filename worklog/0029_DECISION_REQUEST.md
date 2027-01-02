@@ -1,6 +1,6 @@
 # 0029 · Actuator management access and probes
 
-2027-01-02 · Open technical question · [Task](0029_TASK.md) · [Plan](0029_TASK_PLAN.md)
+2027-01-02 · Resolved technical question · [Task](0029_TASK.md) · [Plan](0029_TASK_PLAN.md)
 
 ## Q1 · Management access and probe design
 
@@ -10,4 +10,10 @@ For the pinned Spring Boot version and CredØ's local and Compose deployments, w
 
 Compare a separate management listener reachable only from the host or private deployment network with same-listener restricted routing and a separate management authorization rule. Prefer a separate private listener if probes and operator collection can reach it without publishing it on the application path. Account for the eventual PostgreSQL readiness gate and avoid a dependency on the still-pending Admin API authorization design. Cite directly applicable Spring Boot guidance and distinguish defaults from proposed CredØ configuration.
 
-**Owner:** Advisor for the technical answer. Analyst records and verifies the decision before proposing the design task Ready.
+**Decision · 2027-01-02 · Analyst, based on the [CredØ PR Advisor answer](https://github.com/CredO-iam/cred0-service/pull/37#issuecomment-8311135396).** Keep application traffic on port `8080`. Use a separate HTTPS management listener on `127.0.0.1:8081` for local development and Compose. Publish and proxy only application traffic. Run management requests on the host for development and in the core container's network namespace for Compose. The ADR must specify external TLS configuration, certificate trust for the loopback address, and how the probe runs without an operator secret. Keep management paths off the application listener and verify that application HTTP responds independently.
+
+Expose only read-only health, info and metrics over management HTTPS. Use a prioritized, stateless, deny-by-default management security chain isolated from the application chains. The only anonymous requests are GETs to `/actuator/health/liveness` and `/actuator/health/readiness`, with status-only responses. Aggregate health, info and metrics require dedicated externally configured operator credentials over verified TLS. Limit info to version and metrics to uptime and JVM memory with safe tags. Exclude credentials, tokens and raw identifiers from responses and logs.
+
+Readiness depends on application readiness, PostgreSQL connectivity, validated schema/version and completed bootstrap. When PostgreSQL is unavailable, a responsive process reports liveness HTTP 200 and readiness HTTP 503. Restore readiness HTTP 200 only when the readiness checks pass again. The ADR must align the future runtime behavior with [task 0024](0024_TASK.md), including the documented development path.
+
+[Spring Boot 4.0.5 listener, address and management TLS](https://github.com/spring-projects/spring-boot/blob/v4.0.5/documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/monitoring.adoc#L74-L139), [endpoint exposure and custom security chains](https://github.com/spring-projects/spring-boot/blob/v4.0.5/documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/endpoints.adoc#L168-L243), and [probe defaults and additional health indicators](https://github.com/spring-projects/spring-boot/blob/v4.0.5/documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/actuator/endpoints.adoc#L986-L1025) support the design. These sources document framework behavior. The loopback topology, access rules, response allowlists and readiness gates are CredØ design decisions.
